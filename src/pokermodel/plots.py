@@ -116,3 +116,41 @@ def survival(series, path, title):
     ax.set_yscale("log")
     ax.legend(frameon=False, fontsize=9, labelcolor=TEXT)
     finish(fig, ax, title, "hands played under one anonymized ID (N)", "IDs with at least N hands", path)
+
+
+def winrates(result, path):
+    """Hero bb/100 per variant, and paired differences, each with a 95% CI."""
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.8), dpi=150, gridspec_kw={"width_ratios": [1, 1.1]})
+    panels = [
+        (axes[0], result["winrates"], "Hero win rate vs clone tables"),
+        (axes[1], result["differences"], "Paired differences (same cards)"),
+    ]
+    for ax, entries, title in panels:
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        ax.tick_params(colors=MUTED, labelcolor=TEXT, labelsize=9)
+        ax.grid(axis="x", color=GRID, linewidth=0.8)
+        ax.set_axisbelow(True)
+        names = list(entries)
+        for k, name in enumerate(names):
+            e = entries[name]
+            ax.plot([e["low"], e["high"]], [k, k], color=SERIES[0], linewidth=2)
+            ax.plot([e["bb_per_100"]], [k], marker="o", markersize=7, color=SERIES[0], markeredgecolor="white", markeredgewidth=1.5)
+            note = "not significant"
+            if e["significant"]:
+                note = "95% CI excludes 0"
+            ax.annotate(f"{e['bb_per_100']:+.1f}  ({note})", (e["high"], k), xytext=(6, 0), textcoords="offset points", va="center", fontsize=8, color=TEXT)
+        ax.axvline(0, color=MUTED, linewidth=1)
+        ax.set_yticks(range(len(names)))
+        ax.set_yticklabels(names)
+        ax.set_ylim(-0.6, len(names) - 0.4)
+        ax.invert_yaxis()
+        ax.set_xlabel("bb/100 (95% CI)", color=TEXT, fontsize=9)
+        ax.set_title(title, loc="left", color=TEXT, fontsize=11)
+        low = min(e["low"] for e in entries.values())
+        high = max(e["high"] for e in entries.values())
+        span = max(high - low, 1.0)
+        ax.set_xlim(min(low, 0) - 0.1 * span, max(high, 0) + 0.9 * span)
+    fig.tight_layout()
+    fig.savefig(path, facecolor="white")
+    plt.close(fig)

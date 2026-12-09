@@ -31,3 +31,5 @@ dist/
 results/*.log
 results/*_dev*
 results/*_smoke*
+results/figures/*_dev*
+results/figures/*_smoke*

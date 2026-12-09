@@ -55,9 +55,56 @@ def cmd_ids(args):
     print(f"IDs on 2+ sites: {result['ids_on_2plus_sites']} of {result['total_ids']}")
 
 
+def cmd_replay(args):
+    from pokermodel import replay
+
+    pred, board = replay.run(args.model, args.recent)
+    # names stay in the local report; the terminal only gets totals
+    total = len(pred)
+    pop = pred["population_loss"].mean()
+    aware = pred["player_loss"].mean()
+    print(f"{pred['uid'].nunique()} hands, {total} decisions, {len(board)} players")
+    print(f"log loss: population {pop:.3f}, player-aware {aware:.3f} ({100 * (pop - aware) / pop:+.1f}%)")
+    print(f"wrote {replay.OUT}/report.md, scoreboard.csv, predictions.csv")
+
+
+def cmd_sim(args):
+    from pokermodel import sim
+
+    if args.build_pool or not sim.pool_path(args.pool).exists():
+        groups = matching_groups(args.only)
+        profiles = sim.build_pool(args.pool, groups)
+        print(f"clone pool: {len(profiles)} players")
+    out = sim.run(args.name, args.model, args.pool, sessions=args.sessions, hands=args.hands, seed=args.seed, workers=args.workers)
+    for variant, e in out["winrates"].items():
+        print(f"{variant:20s} {e['bb_per_100']:+7.2f} bb/100  [{e['low']:+.2f}, {e['high']:+.2f}]")
+    for pair, e in out["differences"].items():
+        verdict = "not significant"
+        if e["significant"]:
+            verdict = "significant"
+        print(f"{pair:42s} {e['bb_per_100']:+7.2f} bb/100  [{e['low']:+.2f}, {e['high']:+.2f}]  {verdict}")
+
+
 def build_parser():
     parser = argparse.ArgumentParser(prog="pokermodel")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("replay", help="PokerNow logs: predicted vs actual actions per player (writes under data/)")
+    p.add_argument("--model", default="ps25", help="which Experiment 1 run's models to use")
+    p.add_argument("--recent", type=int, default=30, help="how many of the latest hands to write out in full")
+    p.set_defaults(func=cmd_replay)
+
+    p = sub.add_parser("sim", help="Experiment 2: baseline vs exploit bots against clones")
+    p.add_argument("--name", default="ps25")
+    p.add_argument("--model", default="ps25", help="Experiment 1 run whose models drive clones and hero")
+    p.add_argument("--pool", default="ps25", help="name of the clone pool")
+    p.add_argument("--only", nargs="*", default=["PS-2009-07-01_2009-07-23_25NLH"], help="folders the clone pool comes from")
+    p.add_argument("--build-pool", action="store_true")
+    p.add_argument("--sessions", type=int, default=300)
+    p.add_argument("--hands", type=int, default=100, help="hands per session")
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--workers", type=int, default=None)
+    p.set_defaults(func=cmd_sim)
 
     p = sub.add_parser("ids", help="are the anonymized player IDs consistent?")
     p.set_defaults(func=cmd_ids)

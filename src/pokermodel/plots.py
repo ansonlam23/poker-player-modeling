@@ -40,20 +40,6 @@ def finish(fig, ax, title, xlabel, ylabel, path, note=None):
     plt.close(fig)
 
 
-def end_label(ax, x, y, text, color):
-    # a colored dot carries identity; the words stay in the text color
-    ax.annotate(
-        text,
-        (x, y),
-        xytext=(8, 0),
-        textcoords="offset points",
-        va="center",
-        fontsize=9,
-        color=TEXT,
-    )
-    ax.plot([x], [y], marker="o", markersize=6, color=color, markeredgecolor="white", markeredgewidth=1.5, zorder=4)
-
-
 def learning_curve(series, path, title, note=None):
     """series: list of (label, buckets) where buckets are exp1 curve rows."""
     fig, ax = new_axes()
@@ -65,12 +51,13 @@ def learning_curve(series, path, title, note=None):
         lows = [b["gain_pct_low"] for b in buckets]
         highs = [b["gain_pct_high"] for b in buckets]
         ax.fill_between(xs, lows, highs, color=color, alpha=0.12, linewidth=0)
-        ax.plot(xs, ys, color=color, linewidth=2, marker="o", markersize=5)
-        end_label(ax, xs[-1], ys[-1], label, color)
+        ax.plot(xs, ys, color=color, linewidth=2, marker="o", markersize=5, markeredgecolor="white", markeredgewidth=1, label=label)
+    # lines often end on the same point, so a legend reads better than end labels
+    ax.legend(loc="upper left", frameon=False, fontsize=9, labelcolor=TEXT)
     ax.axhline(0, color=MUTED, linewidth=1)
     ax.set_xticks(range(len(names)))
     ax.set_xticklabels(names)
-    ax.set_xlim(-0.3, len(names) - 1 + 2.2)
+    ax.set_xlim(-0.3, len(names) - 0.7)
     finish(
         fig,
         ax,

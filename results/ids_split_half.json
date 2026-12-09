@@ -1,0 +1,47 @@
+{
+ "PS-25NLH": {
+  "players": 4907,
+  "vpip": 0.956,
+  "vpip_shuffled": 0.002,
+  "pfr": 0.917,
+  "pfr_shuffled": 0.002,
+  "three_bet": 0.737,
+  "three_bet_shuffled": -0.017
+ },
+ "PTY-25NLH": {
+  "players": 1794,
+  "vpip": 0.954,
+  "vpip_shuffled": 0.018,
+  "pfr": 0.904,
+  "pfr_shuffled": 0.035,
+  "three_bet": 0.666,
+  "three_bet_shuffled": 0.02
+ },
+ "ONG-400NLH": {
+  "players": 748,
+  "vpip": 0.956,
+  "vpip_shuffled": 0.0,
+  "pfr": 0.927,
+  "pfr_shuffled": 0.057,
+  "three_bet": 0.836,
+  "three_bet_shuffled": -0.008
+ },
+ "ABS-50NLH": {
+  "players": 366,
+  "vpip": 0.908,
+  "vpip_shuffled": 0.006,
+  "pfr": 0.902,
+  "pfr_shuffled": 0.114,
+  "three_bet": 0.717,
+  "three_bet_shuffled": 0.246
+ },
+ "FTP-50NLH": {
+  "players": 583,
+  "vpip": 0.894,
+  "vpip_shuffled": 0.012,
+  "pfr": 0.887,
+  "pfr_shuffled": -0.009,
+  "three_bet": 0.661,
+  "three_bet_shuffled": -0.044
+ }
+}

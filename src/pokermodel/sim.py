@@ -38,6 +38,8 @@ VARIANTS = ["baseline", "exploit_population", "exploit_player"]
 SESSION_HANDS = 100
 OPPONENTS = 5
 POOL_MIN_HANDS = 1000
+# the most active ones, so each clone plays enough simulated hands to check its stats
+POOL_SIZE = 120
 
 _worker = {}
 
@@ -62,6 +64,8 @@ def build_pool(name, groups):
     dec = pd.concat(frames, ignore_index=True)
     dec = dec[dec["player_id"].map(exp1.is_stranger)]
     profiles = profiles_from(dec, POOL_MIN_HANDS)
+    busiest = sorted(profiles, key=lambda pid: -profiles[pid].overall["h_hands"])[:POOL_SIZE]
+    profiles = {pid: profiles[pid] for pid in busiest}
     joblib.dump(profiles, pool_path(name))
     return profiles
 

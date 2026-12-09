@@ -18,6 +18,8 @@ from pokermodel.build import PROCESSED
 
 RESULTS = Path("results")
 THRESHOLDS = [25, 100, 250, 500, 1000, 2500, 5000]
+# IPN records no table names, so every hand is its own "table" there
+NO_TABLE_NAMES = {"IPN"}
 
 
 def load_players():
@@ -42,7 +44,8 @@ def describe(hands_per_id, frame):
     for t in THRESHOLDS:
         row[f"ids_with_{t}plus"] = int((h >= t).sum())
     if len(regulars):
-        row["regulars_median_tables"] = float(regulars["tables"].median())
+        if not set(frame["site"]) & NO_TABLE_NAMES:
+            row["regulars_median_tables"] = float(regulars["tables"].median())
         row["regulars_median_days"] = float(regulars["days"].median())
         row["regulars_median_span_days"] = float(regulars["span_days"].median())
     return row

@@ -44,7 +44,8 @@ def figures(name, title_suffix=""):
     plots.learning_curve(
         [("logistic regression", r["tests"]["strangers"]["curves"]["logreg"]), ("gradient boosting", strangers["gbm"])],
         FIGURES / f"exp1_{name}_models.png",
-        f"Same curve for both model types (strangers){title_suffix}",
+        f"Same curve for both model types, on strangers{title_suffix}",
+        legend="center right",
     )
     plots.reliability(
         [(MODEL_NAMES[m], r["tests"]["strangers"]["models"][m]["calibration"]["bins"]) for m in ("gbm_population", "gbm_player")],

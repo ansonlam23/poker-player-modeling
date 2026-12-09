@@ -40,7 +40,7 @@ def finish(fig, ax, title, xlabel, ylabel, path, note=None):
     plt.close(fig)
 
 
-def learning_curve(series, path, title, note=None):
+def learning_curve(series, path, title, note=None, legend="lower right"):
     """series: list of (label, buckets) where buckets are exp1 curve rows."""
     fig, ax = new_axes()
     names = [b["bucket"] for b in series[0][1]]
@@ -53,7 +53,7 @@ def learning_curve(series, path, title, note=None):
         ax.fill_between(xs, lows, highs, color=color, alpha=0.12, linewidth=0)
         ax.plot(xs, ys, color=color, linewidth=2, marker="o", markersize=5, markeredgecolor="white", markeredgewidth=1, label=label)
     # lines often end on the same point, so a legend reads better than end labels
-    ax.legend(loc="upper left", frameon=False, fontsize=9, labelcolor=TEXT)
+    ax.legend(loc=legend, frameon=False, fontsize=9, labelcolor=TEXT)
     ax.axhline(0, color=MUTED, linewidth=1)
     ax.set_xticks(range(len(names)))
     ax.set_xticklabels(names)
@@ -105,9 +105,19 @@ def survival(series, path, title):
     finish(fig, ax, title, "hands played under one anonymized ID (N)", "IDs with at least N hands", path)
 
 
+LABELS = {
+    "baseline": "baseline (no model)",
+    "exploit_population": "exploit, population model",
+    "exploit_player": "exploit, player model",
+    "exploit_population - baseline": "population exploit vs baseline",
+    "exploit_player - baseline": "player exploit vs baseline",
+    "exploit_player - exploit_population": "player vs population exploit",
+}
+
+
 def winrates(result, path):
     """Hero bb/100 per variant, and paired differences, each with a 95% CI."""
-    fig, axes = plt.subplots(1, 2, figsize=(10, 3.8), dpi=150, gridspec_kw={"width_ratios": [1, 1.1]})
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 3.8), dpi=150)
     panels = [
         (axes[0], result["winrates"], "Hero win rate vs clone tables"),
         (axes[1], result["differences"], "Paired differences (same cards)"),
@@ -129,7 +139,7 @@ def winrates(result, path):
             ax.annotate(f"{e['bb_per_100']:+.1f}  ({note})", (e["high"], k), xytext=(6, 0), textcoords="offset points", va="center", fontsize=8, color=TEXT)
         ax.axvline(0, color=MUTED, linewidth=1)
         ax.set_yticks(range(len(names)))
-        ax.set_yticklabels(names)
+        ax.set_yticklabels([LABELS.get(n, n) for n in names])
         ax.set_ylim(-0.6, len(names) - 0.4)
         ax.invert_yaxis()
         ax.set_xlabel("bb/100 (95% CI)", color=TEXT, fontsize=9)
@@ -138,6 +148,6 @@ def winrates(result, path):
         high = max(e["high"] for e in entries.values())
         span = max(high - low, 1.0)
         ax.set_xlim(min(low, 0) - 0.1 * span, max(high, 0) + 0.9 * span)
-    fig.tight_layout()
+    fig.tight_layout(w_pad=3)
     fig.savefig(path, facecolor="white")
     plt.close(fig)

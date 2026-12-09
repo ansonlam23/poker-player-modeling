@@ -176,7 +176,6 @@
    "ids_with_1000plus": 512,
    "ids_with_2500plus": 288,
    "ids_with_5000plus": 143,
-   "regulars_median_tables": 1.0,
    "regulars_median_days": 10.0,
    "regulars_median_span_days": 19.08818287037037
   },
@@ -194,7 +193,6 @@
    "ids_with_1000plus": 1704,
    "ids_with_2500plus": 908,
    "ids_with_5000plus": 498,
-   "regulars_median_tables": 1.0,
    "regulars_median_days": 10.0,
    "regulars_median_span_days": 17.06320601851852
   },
@@ -212,7 +210,6 @@
    "ids_with_1000plus": 1351,
    "ids_with_2500plus": 728,
    "ids_with_5000plus": 426,
-   "regulars_median_tables": 1.0,
    "regulars_median_days": 10.0,
    "regulars_median_span_days": 17.976064814814816
   },
@@ -230,7 +227,6 @@
    "ids_with_1000plus": 876,
    "ids_with_2500plus": 421,
    "ids_with_5000plus": 241,
-   "regulars_median_tables": 1.0,
    "regulars_median_days": 10.0,
    "regulars_median_span_days": 17.626284722222223
   },
@@ -248,7 +244,6 @@
    "ids_with_1000plus": 355,
    "ids_with_2500plus": 141,
    "ids_with_5000plus": 64,
-   "regulars_median_tables": 1.0,
    "regulars_median_days": 10.0,
    "regulars_median_span_days": 19.76383101851852
   },
@@ -544,7 +539,6 @@
    "ids_with_1000plus": 4352,
    "ids_with_2500plus": 2368,
    "ids_with_5000plus": 1425,
-   "regulars_median_tables": 1.0,
    "regulars_median_days": 10.0,
    "regulars_median_span_days": 17.994427083333335,
    "stakes": 5,

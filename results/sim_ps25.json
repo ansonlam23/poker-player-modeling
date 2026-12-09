@@ -1,0 +1,85 @@
+{
+ "winrates": {
+  "baseline": {
+   "bb_per_100": 7.411333333333333,
+   "low": -4.06415547270737,
+   "high": 18.886822139374036,
+   "significant": false
+  },
+  "exploit_population": {
+   "bb_per_100": 21.322666666666663,
+   "low": 5.726584577119832,
+   "high": 36.918748756213496,
+   "significant": true
+  },
+  "exploit_player": {
+   "bb_per_100": 18.853100000000005,
+   "low": 2.859951994866133,
+   "high": 34.84624800513387,
+   "significant": true
+  }
+ },
+ "differences": {
+  "exploit_population - baseline": {
+   "bb_per_100": 13.911333333333332,
+   "low": 1.713275534296681,
+   "high": 26.109391132369982,
+   "significant": true
+  },
+  "exploit_player - baseline": {
+   "bb_per_100": 11.441766666666668,
+   "low": -1.6941485670226584,
+   "high": 24.577681900355994,
+   "significant": false
+  },
+  "exploit_player - exploit_population": {
+   "bb_per_100": -2.469566666666667,
+   "low": -11.637596886097002,
+   "high": 6.698463552763668,
+   "significant": false
+  }
+ },
+ "deviation_rate": {
+  "exploit_population": 0.10813100626951659,
+  "exploit_player": 0.12379346577719132
+ },
+ "name": "ps25",
+ "model": "ps25",
+ "sessions": 300,
+ "hands_per_session": 100,
+ "hands": 30000,
+ "pool_size": 120,
+ "clone_fidelity": {
+  "vpip": {
+   "mean_real": 0.21094099880479492,
+   "mean_sim": 0.2308158950823715,
+   "mean_abs_diff": 0.025707036905581168,
+   "correlation": 0.9659008497208094
+  },
+  "pfr": {
+   "mean_real": 0.09953964042692377,
+   "mean_sim": 0.12229578414540683,
+   "mean_abs_diff": 0.026435254501560493,
+   "correlation": 0.9373390905017964
+  },
+  "three_bet": {
+   "mean_real": 0.031904880035057495,
+   "mean_sim": 0.07065262224470585,
+   "mean_abs_diff": 0.039392796293799756,
+   "correlation": 0.6421605599871012
+  },
+  "cbet": {
+   "mean_real": 0.6936446954975537,
+   "mean_sim": 0.671236261732071,
+   "mean_abs_diff": 0.09720648214925856,
+   "correlation": 0.6103246441588157
+  },
+  "fold_to_cbet": {
+   "mean_real": 0.5428899701279344,
+   "mean_sim": 0.49158511011882566,
+   "mean_abs_diff": 0.12182601131999553,
+   "correlation": 0.10983220051682686
+  }
+ },
+ "seconds": 735
+}

@@ -102,7 +102,7 @@ Needs [uv](https://docs.astral.sh/uv/). Python 3.12 and every package version ar
 ```
 uv sync
 make test        # fast tests (uv run pytest -m slow for the real-data check)
-make data        # download and build PokerStars 25NL (about 1 GB, about 10 min)
+make data        # download and build PokerStars 25NL (0.8 GB, about 10 min)
 make exp1        # train + evaluate + figures + run the notebook (about 12 min)
 ```
 

@@ -110,14 +110,14 @@ def build_parser():
     p.set_defaults(func=cmd_ids)
 
     p = sub.add_parser("exp1", help="population vs player-aware action prediction")
-    p.add_argument("--only", nargs="*", default=["PS-2009-07-01_2009-07-23_25NLH"], help="substrings of built folder names")
+    p.add_argument("--only", nargs="*", default=["PS-2009-07-01_2009-07-23_25NLH"], help="built folders whose name contains any of these")
     p.add_argument("--name", default="ps25")
     p.add_argument("--max-train", type=int, default=1_500_000)
     p.add_argument("--skip-logreg", action="store_true")
     p.set_defaults(func=cmd_exp1)
 
     p = sub.add_parser("build", help="parse downloaded groups into decision tables")
-    p.add_argument("--only", nargs="*", help="substrings of folder names, e.g. PS- 25NLH")
+    p.add_argument("--only", nargs="*", help="keep folders whose name contains any of these, e.g. PS-2009-07-01_2009-07-23_25NLH")
     p.add_argument("--workers", type=int, default=6)
     p.add_argument("--sample-pct", type=int, default=20, help="share of hands whose decisions are kept")
     p.add_argument("--keep-parts", action="store_true", help="keep the per-file cache after assembling")
@@ -127,7 +127,7 @@ def build_parser():
 
     p = sub.add_parser("download", help="fetch HandHQ files from the Zenodo zip")
     p.add_argument("--list", action="store_true", help="show the site/stake folders and sizes")
-    p.add_argument("--only", nargs="*", help="substrings of folder names to fetch, e.g. PS- 25NLH")
+    p.add_argument("--only", nargs="*", help="fetch folders whose name contains any of these, e.g. PS-2009-07-01_2009-07-23_25NLH")
     p.add_argument("--workers", type=int, default=8)
     p.add_argument("--refresh-index", action="store_true")
     p.set_defaults(func=cmd_download)

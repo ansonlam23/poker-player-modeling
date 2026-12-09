@@ -1,12 +1,13 @@
 # Main results in two commands: `make data` then `make exp1`.
 MAIN = PS-2009-07-01_2009-07-23_25NLH
+REPLICATIONS = PTY-2009-07-01_2009-07-23_25NLH ONG-2009-07-01_2009-07-23_400NLH
 
 .PHONY: test data data-all exp1 replications ids sim notebook replay
 
 test:
 	uv run pytest -q
 
-# the PokerStars 25NL folder only (about 1 GB of the zip); data-all gets all 27
+# the PokerStars 25NL folder only (0.8 GB of the zip, about 10 minutes); data-all gets all 27
 data:
 	uv run pokermodel download --only $(MAIN)
 	uv run pokermodel build --only $(MAIN)
@@ -20,6 +21,8 @@ exp1:
 	uv run jupyter nbconvert --to notebook --execute --inplace notebooks/experiment1.ipynb
 
 replications:
+	uv run pokermodel download --only $(REPLICATIONS)
+	uv run pokermodel build --only $(REPLICATIONS)
 	uv run pokermodel exp1 --only PTY-2009-07-01_2009-07-23_25NLH --name pty25 --max-train 1000000
 	uv run pokermodel exp1 --only ONG-2009-07-01_2009-07-23_400NLH --name ong400 --max-train 1000000
 

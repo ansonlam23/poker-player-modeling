@@ -69,16 +69,19 @@ def split_cards(text):
     return [text[i : i + 2] for i in range(0, len(text), 2)]
 
 
-def big_blind_index(n):
-    if n == 2:
-        return 0
-    return 1
+def blind_seats(hand):
+    """(small blind seat or None, big blind seat), from what each seat posts.
 
-
-def small_blind_index(n):
-    if n == 2:
-        return 1
-    return 0
+    Usually (0, 1), or (1, 0) heads-up. PokerNow hands with a dead small blind
+    put the big blind first and nobody posts a small one.
+    """
+    posted = [posted_blind(hand, i) for i in range(hand.n)]
+    big = posted.index(max(posted))
+    small = None
+    for i, amount in enumerate(posted):
+        if 0 < amount < posted[big] and small is None:
+            small = i
+    return small, big
 
 
 def posted_blind(hand, i):
@@ -89,7 +92,7 @@ def posted_blind(hand, i):
     return hand.blinds[i]
 
 
-def _number(x):
+def number_text(x):
     if float(x) == int(x):
         return str(int(x))
     return repr(round(float(x), 6))
@@ -98,7 +101,7 @@ def _number(x):
 def to_phh_text(hand):
     """The hand as a PHH (TOML) document PokerKit can load."""
     def numbers(values):
-        return "[" + ", ".join(_number(v) for v in values) + "]"
+        return "[" + ", ".join(number_text(v) for v in values) + "]"
 
     actions = ", ".join(repr(a) for a in hand.actions)
     lines = [
@@ -106,7 +109,7 @@ def to_phh_text(hand):
         "ante_trimming_status = false",
         f"antes = {numbers(hand.antes)}",
         f"blinds_or_straddles = {numbers(hand.blinds)}",
-        f"min_bet = {_number(hand.min_bet or hand.big_blind)}",
+        f"min_bet = {number_text(hand.min_bet or hand.big_blind)}",
         f"starting_stacks = {numbers(hand.stacks)}",
         f"actions = [{actions}]",
     ]

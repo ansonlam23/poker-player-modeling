@@ -16,7 +16,7 @@ from collections import Counter
 
 import numpy as np
 
-from pokermodel.hands import big_blind_index, parse_action, posted_blind, small_blind_index, split_cards
+from pokermodel.hands import blind_seats, parse_action, posted_blind, split_cards
 
 ACTIONS = ["fold", "check", "call", "bet_small", "bet_medium", "bet_large"]
 FOLD, CHECK, CALL, SMALL, MEDIUM, LARGE = range(6)
@@ -170,8 +170,7 @@ def walk(hand, record=True):
         bets[i] = blind
     max_bet = max(bets)
 
-    sb_seat = small_blind_index(n)
-    bb_seat = big_blind_index(n)
+    sb_seat, bb_seat = blind_seats(hand)
     first_pre = preflop_first_actor(hand)
 
     street = 0

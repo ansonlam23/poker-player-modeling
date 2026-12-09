@@ -26,3 +26,8 @@ dist/
 .DS_Store
 .idea/
 .vscode/
+
+# run logs and scratch runs; the final results are committed
+results/*.log
+results/*_dev*
+results/*_smoke*

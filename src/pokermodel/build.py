@@ -23,7 +23,7 @@ from pokermodel.walk import CONTEXT_ACTIONS, CONTEXTS, FIELD, SUMMARY_FIELDS, wa
 PROCESSED = Path("data/processed")
 
 # decision rows are kept for this share of hands (history still uses every hand)
-DECISION_SAMPLE_PCT = 25
+DECISION_SAMPLE_PCT = 20
 
 # history features: every overall stat, plus the counts for the decision's own context
 OVERALL_FIELDS = [f for f in SUMMARY_FIELDS if "__" not in f]
@@ -128,6 +128,12 @@ def load_parts(group, kind, k_values):
     return frames
 
 
+def drop_parts(group):
+    for path in parts_dir(group).glob("*.parquet"):
+        path.unlink()
+    parts_dir(group).rmdir()
+
+
 def assemble(group):
     """Dedupe, attach leak-free history to every kept decision, write the tables."""
     began = time.time()
@@ -181,12 +187,25 @@ def assemble(group):
     history = history_pass(starts, ends, summ_hand, summ_player, summ_matrix, dec)
     for j, col in enumerate(HISTORY_COLUMNS):
         dec[col] = history[:, j]
+    counts = sitting_counts(summ_hand, summ_player, table_codes, starts)
+    attach_table_hands(dec, summ_hand, summ_player, counts)
     dec["start_s"] = starts[dec["hand_code"].to_numpy()]
     dec["group"] = handhq.short_group(group)
 
     out = PROCESSED / group
     dec.to_parquet(out / "decisions.parquet", index=False)
     player_table(group, hands, summ_hand, summ_player, player_code).to_parquet(out / "players.parquet", index=False)
+    stats = {
+        "group": handhq.short_group(group),
+        "hands": int(len(hands)),
+        "duplicates_dropped": int(total_rows - len(hands)),
+        "player_hands": int(len(summ_hand)),
+        "players": int(len(player_code)),
+        "decisions_kept": int(len(dec)),
+        "first_hand": str(hands["start"].min()),
+        "last_hand": str(hands["start"].max()),
+    }
+    (out / "assemble_stats.json").write_text(json.dumps(stats, indent=1))
     print(f"{group}: assembled in {time.time() - began:.0f}s", flush=True)
 
 
@@ -226,11 +245,58 @@ def table_from_hands(hands, pct=100):
     if dec.empty:
         return dec, player_code
     summ_matrix = np.array(blocks, dtype=np.int64)
-    history = history_pass(starts, ends, np.array(summ_hand), np.array(summ_player), summ_matrix, dec)
+    summ_hand = np.array(summ_hand, dtype=np.int64)
+    summ_player = np.array(summ_player, dtype=np.int64)
+    history = history_pass(starts, ends, summ_hand, summ_player, summ_matrix, dec)
     for j, col in enumerate(HISTORY_COLUMNS):
         dec[col] = history[:, j]
+    counts = sitting_counts(summ_hand, summ_player, table_codes, starts)
+    attach_table_hands(dec, summ_hand, summ_player, counts)
     dec["start_s"] = starts[dec["hand_code"].to_numpy()]
     return dec, player_code
+
+
+SITTING_GAP_SECONDS = 600
+
+
+def sitting_counts(summ_hand, summ_player, hand_tables, starts):
+    """How many hands in a row each player had already been dealt at this table.
+
+    Everyone at the table can see who just sat down, so this is public
+    information and the population model gets it too. Rows must be grouped by
+    hand, with hands in start order.
+    """
+    counts = np.zeros(len(summ_hand), dtype=np.int32)
+    previous = {}
+    i = 0
+    n = len(summ_hand)
+    while i < n:
+        h = summ_hand[i]
+        j = i
+        while j < n and summ_hand[j] == h:
+            j += 1
+        last = previous.get(hand_tables[h])
+        current = {}
+        for k in range(i, j):
+            count = 0
+            if last is not None and starts[h] - last[0] <= SITTING_GAP_SECONDS:
+                before = last[1].get(summ_player[k])
+                if before is not None:
+                    count = before + 1
+            counts[k] = count
+            current[summ_player[k]] = count
+        previous[hand_tables[h]] = (starts[h], current)
+        i = j
+    return counts
+
+
+def attach_table_hands(dec, summ_hand, summ_player, counts):
+    width = int(summ_player.max()) + 1
+    keys = summ_hand.astype(np.int64) * width + summ_player
+    order = np.argsort(keys, kind="stable")
+    want = dec["hand_code"].to_numpy().astype(np.int64) * width + dec["player_code"].to_numpy()
+    pos = np.searchsorted(keys[order], want)
+    dec["table_hands"] = counts[order][pos]
 
 
 def history_pass(starts, ends, summ_hand, summ_player, summ_matrix, dec):

@@ -139,3 +139,21 @@ def test_truncating_a_hand_does_not_change_earlier_decisions():
         rows, _ = walk(shorter)
         for a, b in zip(rows, full):
             assert same_row(a, b)
+
+
+def test_table_hands_counts_consecutive_hands_at_one_table():
+    def quick(uid, table, seconds, players):
+        return make_hand(uid, players, ["p3 f", "p1 f"], table=table, seconds=seconds)
+
+    hands = [
+        quick("a", "t1", 0, ["s", "X", "y"]),
+        quick("b", "t1", 30, ["s", "X", "y"]),
+        quick("c", "t2", 40, ["s", "X", "z"]),
+        quick("d", "t1", 60, ["s", "X", "y"]),
+        quick("e", "t1", 2000, ["s", "X", "y"]),
+    ]
+    dec, _ = table_from_hands(hands)
+    # p2 is the big blind and wins without acting, so look at the button's folds
+    seen = dict(zip(dec[dec["player"] == "y"]["uid"], dec[dec["player"] == "y"]["table_hands"]))
+    assert seen == {"a": 0, "b": 1, "d": 2, "e": 0}
+    assert dec[(dec["player"] == "z")]["table_hands"].tolist() == [0]

@@ -12,6 +12,7 @@ dependencies = [
     "pyarrow>=15",
     "scikit-learn>=1.5",
     "matplotlib>=3.8",
+    "joblib>=1.6.0",
 ]
 
 [dependency-groups]

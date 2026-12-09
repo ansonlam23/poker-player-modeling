@@ -1,0 +1,4 @@
+#!/bin/sh
+# Last check before anything leaves the machine: no private data, tests pass.
+python3 scripts/check_private.py --tracked || exit 1
+uv run --quiet pytest -q || exit 1

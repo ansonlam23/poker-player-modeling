@@ -1,0 +1,3 @@
+#!/bin/sh
+# Keep real hands and PokerNow names out of git (see scripts/check_private.py)
+exec python3 scripts/check_private.py --staged

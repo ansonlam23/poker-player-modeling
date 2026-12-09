@@ -1,0 +1,28 @@
+# Real hands never leave this machine: HandHQ downloads, parsed tables,
+# PokerNow logs (friends' names), and anything derived from them.
+data/
+*.csv
+*.phh
+*.phhs
+*.parquet
+*.7z
+*.zip
+
+# Trained models can be large and are rebuilt by `make exp1`
+results/models/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/

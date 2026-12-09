@@ -1,7 +1,9 @@
 """Experiment 1: does knowing a player's history help predict their next action?
 
 Players are hashed into "known" (80%) and "strangers" (20%). Models train on
-known players' decisions before a cutoff date and are tested two ways:
+known players' decisions before a cutoff time (the 70th percentile of the
+folder's decision times, since folders cover different date ranges) and are
+tested two ways:
 
   - known players, later hands (train on their earlier hands, test on later)
   - strangers, all their hands: the model never trained on a single one of
@@ -16,7 +18,6 @@ had been seen at the time, which is the "how fast can you learn someone" plot.
 import hashlib
 import json
 import time
-from datetime import datetime
 from pathlib import Path
 
 import joblib
@@ -34,8 +35,10 @@ from pokermodel.walk import ACTIONS
 
 RESULTS = Path("results")
 MODELS = RESULTS / "models"
-CUTOFF = datetime(2009, 7, 15)
+# the last 30% of each folder's decisions (by time) are the "later" test period
+LATER_SHARE = 0.3
 STRANGER_SHARE = 0.2
+MAX_TEST_ROWS = 1_500_000
 BUCKETS = [
     (0, 1, "0"),
     (1, 25, "1-24"),
@@ -57,34 +60,40 @@ def is_stranger(player_id):
 def load_group(group):
     folder = PROCESSED / group
     dec = pd.read_parquet(folder / "decisions.parquet")
-    players = pd.read_parquet(folder / "players.parquet")
-    names = players.set_index("player_code")["player"]
-    totals = players.set_index("player_code")["hands"]
+    players = pd.read_parquet(folder / "players.parquet").set_index("player_code")
     codes = dec["player_code"].to_numpy()
-    dec["player_id"] = names.reindex(codes).to_numpy()
-    dec["player_total_hands"] = totals.reindex(codes).to_numpy()
-    dec["player_key"] = dec["group"].astype(str) + "/" + dec["player_id"].astype(str)
+    # categoricals keep millions of repeated 22-character ids cheap
+    dec["player_id"] = pd.Categorical.from_codes(players.index.get_indexer(codes), players["player"].astype(str))
+    dec["player_total_hands"] = players["hands"].reindex(codes).to_numpy()
+    dec["player_key"] = pd.Categorical.from_codes(dec["player_id"].cat.codes, dec["group"].iloc[0] + "/" + players["player"].astype(str))
+    stranger = np.array([is_stranger(p) for p in players["player"].astype(str)])
+    dec["stranger"] = stranger[dec["player_id"].cat.codes.to_numpy()]
+    cutoff_s = int(np.quantile(dec["start_s"].to_numpy(), 1 - LATER_SHARE))
+    dec["after_cutoff"] = dec["start_s"] >= cutoff_s
+    dec.attrs["cutoff"] = str(np.datetime64(cutoff_s, "s"))
     return dec
 
 
 def load(groups):
     frames = [load_group(g) for g in groups]
-    df = pd.concat(frames, ignore_index=True)
-    ids = df["player_id"].unique()
-    stranger_ids = {p for p in ids if is_stranger(p)}
-    df["stranger"] = df["player_id"].isin(stranger_ids)
-    cutoff_s = int(np.datetime64(CUTOFF, "s").astype(np.int64))
-    df["after_cutoff"] = df["start_s"] >= cutoff_s
-    return df
+    cutoffs = {f["group"].iloc[0]: f.attrs["cutoff"] for f in frames}
+    if len(frames) == 1:
+        return frames[0], cutoffs
+    return pd.concat(frames, ignore_index=True), cutoffs
 
 
 def split(df, max_train, seed):
     train = df[~df["stranger"] & ~df["after_cutoff"]]
     if len(train) > max_train:
         train = train.sample(max_train, random_state=seed)
-    known = df[~df["stranger"] & df["after_cutoff"]]
-    strangers = df[df["stranger"]]
-    return train, {"known_later": known, "strangers": strangers}
+    tests = {
+        "known_later": df[~df["stranger"] & df["after_cutoff"]],
+        "strangers": df[df["stranger"]],
+    }
+    for name, test in tests.items():
+        if len(test) > MAX_TEST_ROWS:
+            tests[name] = test.sample(MAX_TEST_ROWS, random_state=seed)
+    return train, tests
 
 
 def fit_gbm(x, y, seed):
@@ -206,11 +215,13 @@ def by_street(test, loss_pop, loss_aware):
 
 def run(groups, name, max_train=1_500_000, seed=0, with_logreg=True):
     began = time.time()
-    df = load(groups)
+    df, cutoffs = load(groups)
+    total_rows = len(df)
     train, tests = split(df, max_train, seed)
+    del df
     priors = features.fit_priors(train)
     y_train = train["label"].to_numpy()
-    print(f"[{name}] {len(df)} decisions, train {len(train)}, " + ", ".join(f"{k} {len(v)}" for k, v in tests.items()), flush=True)
+    print(f"[{name}] {total_rows} decisions, train {len(train)}, " + ", ".join(f"{k} {len(v)}" for k, v in tests.items()), flush=True)
 
     kinds = ["gbm"]
     if with_logreg:
@@ -224,14 +235,17 @@ def run(groups, name, max_train=1_500_000, seed=0, with_logreg=True):
                 model = fit_gbm(x, y_train, seed)
             else:
                 model = fit_logreg(x, y_train)
-            label = f"{kind}_{'player' if with_player else 'population'}"
+            label = f"{kind}_population"
+            if with_player:
+                label = f"{kind}_player"
             models[label] = model
             print(f"[{name}] fit {label} in {time.time() - t:.0f}s", flush=True)
 
     results = {
         "name": name,
         "groups": groups,
-        "cutoff": CUTOFF.isoformat(),
+        "cutoffs": cutoffs,
+        "decisions": int(total_rows),
         "stranger_share": STRANGER_SHARE,
         "max_train": max_train,
         "train_rows": int(len(train)),

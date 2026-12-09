@@ -78,8 +78,7 @@ def fit_priors(train):
 
 
 def player_features(df, priors):
-    out = pd.DataFrame(index=df.index)
-    out["log_hands"] = np.log1p(df["h_hands"].to_numpy(dtype=np.float64))
+    out = {"log_hands": np.log1p(df["h_hands"].to_numpy(dtype=np.float64))}
     for name, num, den in RATES:
         d = denominator(df, den)
         n = df[num].to_numpy(dtype=np.float64)
@@ -92,7 +91,7 @@ def player_features(df, priors):
     for j, a in enumerate(CONTEXT_ACTIONS):
         out[f"ctx_{a}"] = freq[:, j]
         out[f"ctx_dev_{a}"] = freq[:, j] - prior[:, j]
-    return out[PLAYER_FEATURES]
+    return pd.DataFrame(out, index=df.index)[PLAYER_FEATURES]
 
 
 # chip amounts are heavy tailed; logs help the linear model and don't matter to trees
@@ -101,12 +100,16 @@ LOG_FEATURES = ["pot", "to_call", "stack", "eff_stack", "spr", "last_aggr_frac",
 
 def design(df, priors, with_player):
     """Feature matrix (float32) for the population or the player-aware model."""
-    x = df[STATE_FEATURES].astype(np.float32)
+    values = df[STATE_FEATURES].to_numpy(dtype=np.float32)
     for col in LOG_FEATURES:
-        x[col] = np.log1p(x[col].clip(lower=0))
+        j = STATE_FEATURES.index(col)
+        values[:, j] = np.log1p(np.clip(values[:, j], 0, None))
+    columns = list(STATE_FEATURES)
     if with_player:
-        x = pd.concat([x, player_features(df, priors).astype(np.float32)], axis=1)
-    return x
+        extra = player_features(df, priors).to_numpy(dtype=np.float32)
+        values = np.concatenate([values, extra], axis=1)
+        columns += PLAYER_FEATURES
+    return pd.DataFrame(values, columns=columns, index=df.index)
 
 
 def legal_mask(df):

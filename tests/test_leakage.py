@@ -157,3 +157,20 @@ def test_table_hands_counts_consecutive_hands_at_one_table():
     seen = dict(zip(dec[dec["player"] == "y"]["uid"], dec[dec["player"] == "y"]["table_hands"]))
     assert seen == {"a": 0, "b": 1, "d": 2, "e": 0}
     assert dec[(dec["player"] == "z")]["table_hands"].tolist() == [0]
+
+
+def test_hands_without_a_table_wait_the_full_cap():
+    from pokermodel.handhq import table_name
+    from pokermodel.history import MAX_HAND_SECONDS
+
+    assert table_name("HandHQ", "IPN:1") != table_name("HandHQ", "IPN:2")
+    assert table_name("abc", "PS:1") == "abc"
+    # a multi-tabler at two unnamed tables: the first hand is still running
+    # when the second one starts, so it must not be in history yet
+    first = showdown_hand("a", ["s", "X", "y"], table_name("HandHQ", "a"), 0, "y", "AhAd")
+    second = make_hand("b", ["q", "X", "y"], ["p3 f", "p1 f"], table=table_name("HandHQ", "b"), seconds=90)
+    later = make_hand("c", ["q", "X", "y"], ["p3 f", "p1 f"], table=table_name("HandHQ", "c"), seconds=MAX_HAND_SECONDS + 5)
+    dec, _ = table_from_hands([first, second, later])
+    y = dec[dec["player"] == "y"].set_index("uid")
+    assert y.loc["b", "h_hands"] == 0
+    assert y.loc["c", "h_hands"] == 1

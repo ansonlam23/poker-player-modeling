@@ -22,6 +22,23 @@ def to_float_list(values):
     return [float(v) for v in values]
 
 
+# IPN hands all carry this instead of a real table name
+PLACEHOLDER_TABLES = {"", "None", "HandHQ"}
+
+
+def table_name(raw, uid):
+    """The table, or the hand's own id when the site didn't record one.
+
+    history.py ends a hand when the next hand starts at the same table, capped
+    at 10 minutes. With no table name every hand gets its own "table", so it
+    simply waits the full 10 minutes before entering anyone's history.
+    """
+    name = str(raw)
+    if name in PLACEHOLDER_TABLES:
+        return f"solo:{uid}"
+    return name
+
+
 def hand_from_history(hh, group, file_name, index):
     if hh.time is None or hh.year is None:
         return None
@@ -40,7 +57,7 @@ def hand_from_history(hh, group, file_name, index):
         uid=uid,
         source="handhq",
         group=group,
-        table=str(hh.table),
+        table=table_name(hh.table, uid),
         start=start,
         players=list(hh.players),
         stacks=to_float_list(hh.starting_stacks),

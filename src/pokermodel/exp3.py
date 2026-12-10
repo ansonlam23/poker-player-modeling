@@ -207,7 +207,7 @@ def make_opponent(name):
         return TiltedBot(bp, cartoon(name))
     bundle = _worker["bundle"]
     clone = CloneBot(bundle["clones"][name], _worker["model"], _worker["strength"], _worker["ranges"], bundle["priors"])
-    return TreeClone(clone, bp, name)
+    return TreeClone(clone, bp)
 
 
 def make_hero(name):

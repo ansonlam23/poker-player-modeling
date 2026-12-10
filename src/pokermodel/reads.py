@@ -18,7 +18,7 @@ import numpy as np
 
 from pokermodel.blueprint import CALL, FOLD, PAIRS
 from pokermodel.equity import equity_vs_all
-from pokermodel.headsup import bet_fraction, to_table
+from pokermodel.headsup import bet_fraction, chips_in, sample, to_table
 from pokermodel.table import BB
 from pokermodel.walk import CONTEXT_ACTIONS, CONTEXTS, SMALL, size_bucket
 
@@ -145,9 +145,7 @@ class TiltedBot:
         p = self.bp.probs(index, spot.hole, spot.board)
         if len(p) > 1:
             p = p * self.weights[context_of(self.bp.nodes[index])][self.classes(index)]
-        k = int(np.searchsorted(np.cumsum(p), self.rng.random() * p.sum(), side="right"))
-        k = min(k, len(p) - 1)
-        return to_table(self.bp.nodes, index, k, start)
+        return to_table(self.bp.nodes, index, sample(p, self.rng), start)
 
 
 def cartoon(name):
@@ -239,10 +237,6 @@ class ReadsBot:
         k = self.choose(index, spot, gto)
         return to_table(self.bp.nodes, index, k, start)
 
-    def sample(self, p):
-        k = int(np.searchsorted(np.cumsum(p), self.rng.random() * p.sum(), side="right"))
-        return min(k, len(p) - 1)
-
     def choose(self, index, spot, gto):
         if len(gto) < 2:
             return 0
@@ -252,10 +246,9 @@ class ReadsBot:
         mine = self.range * live
         theirs = self.gto_range * live
         if mine.sum() <= 0 or theirs.sum() <= 0:
-            return self.sample(gto)
+            return sample(gto, self.rng)
         eq = self.equity_for(spot.hole, spot.board)
-        start = node.bet_to - spot.max_bet
-        hero_in = start + spot.bet
+        hero_in = chips_in(node, spot)
         weights = self.reads.weights()
         read_values = self.values(index, eq, mine / mine.sum(), hero_in, spot.board, weights)
         gto_values = self.values(index, eq, theirs / theirs.sum(), hero_in, spot.board, None)
@@ -273,7 +266,7 @@ class ReadsBot:
         if gain > self.margin * pot:
             self.deviations += 1
             return int(np.argmax(score))
-        return self.sample(gto)
+        return sample(gto, self.rng)
 
     def equity_for(self, hole, board):
         key = (tuple(hole), tuple(board))
@@ -342,8 +335,8 @@ class LocalBestResponse(ReadsBot):
         node = self.bp.nodes[index]
         theirs = self.gto_range * live_pairs(list(spot.hole) + list(spot.board))
         if theirs.sum() <= 0:
-            return self.sample(gto)
+            return sample(gto, self.rng)
         eq = self.equity_for(spot.hole, spot.board)
-        hero_in = node.bet_to - spot.max_bet + spot.bet
+        hero_in = chips_in(node, spot)
         values = self.values(index, eq, theirs / theirs.sum(), hero_in, spot.board, None)
         return int(np.argmax(values))

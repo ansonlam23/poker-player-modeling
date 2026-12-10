@@ -60,6 +60,18 @@ def snap(nodes, index, choice):
     return best
 
 
+def sample(p, rng):
+    """A child index drawn with probabilities p (which needn't sum to 1)."""
+    k = int(np.searchsorted(np.cumsum(p), rng.random() * p.sum(), side="right"))
+    return min(k, len(p) - 1)
+
+
+def chips_in(node, spot):
+    """What the player to act has put in over the whole hand so far."""
+    street_start = node.bet_to - spot.max_bet
+    return street_start + spot.bet
+
+
 class GtoBot:
     """Plays the blueprint's average strategy."""
 
@@ -73,28 +85,20 @@ class GtoBot:
     def observe(self, hand, seat):
         pass
 
-    def decide(self, spot):
-        """(node index, street start, blueprint probabilities, sampled child)."""
+    def act(self, spot):
         index, start = self.bp.follow(spot.hand.actions)
         if self.bp.nodes[index].player != spot.seat:
             raise RuntimeError("table and tree disagree about who acts")
-        p = self.bp.probs(index, spot.hole, spot.board)
-        k = int(np.searchsorted(np.cumsum(p), self.rng.random() * p.sum(), side="right"))
-        k = min(k, len(p) - 1)
-        return index, start, p, k
-
-    def act(self, spot):
-        index, start, _, k = self.decide(spot)
+        k = sample(self.bp.probs(index, spot.hole, spot.board), self.rng)
         return to_table(self.bp.nodes, index, k, start)
 
 
 class TreeClone:
     """A model-driven clone (bots.CloneBot) whose bets are snapped onto the tree."""
 
-    def __init__(self, clone, blueprint, name):
+    def __init__(self, clone, blueprint):
         self.clone = clone
         self.bp = blueprint
-        self.name = name
 
     def reset(self, rng):
         self.clone.reset(rng)

@@ -8,7 +8,7 @@ from pokermodel import equity
 from pokermodel.blueprint import BET, CALL, FOLD, PAIRS, Blueprint, BoardIndex, Node, Strategy, all_buckets, canonical, hcp_index, parse_tree
 from pokermodel.cards import card_from_str, score7
 from pokermodel.headsup import cards_out_at_all_in, snap, to_table
-from pokermodel.reads import FixedReads, OnlineReads, ReadsBot, TiltedBot, ones, tilt
+from pokermodel.reads import FixedReads, OnlineReads, ReadsBot, TiltedBot, cartoon, ones, tilt
 from pokermodel.walk import LARGE, MEDIUM, SMALL
 
 SOLVER = Path("data/solver")
@@ -216,3 +216,24 @@ def test_a_blueprint_read_never_leaves_the_blueprint():
     hero = ReadsBot(bp, FixedReads(ones()))
     play_match(hero, TiltedBot(bp, ones()), 20, seed=1)
     assert hero.decisions > 0 and hero.deviations == 0
+
+
+@pytest.mark.slow
+def test_within_support_reads_only_move_to_actions_the_blueprint_plays():
+    from pokermodel.headsup import play_match
+
+    picked = []
+
+    class Checked(ReadsBot):
+        def choose(self, index, spot, gto):
+            before = self.deviations
+            k = super().choose(index, spot, gto)
+            if self.deviations > before:
+                picked.append(gto[k])
+            return k
+
+    bp = solver_blueprint()
+    hero = Checked(bp, FixedReads(cartoon("maniac")), within_support=True)
+    play_match(hero, TiltedBot(bp, cartoon("maniac")), 30, seed=2)
+    assert picked
+    assert min(picked) >= hero.support

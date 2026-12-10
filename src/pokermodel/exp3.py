@@ -189,8 +189,9 @@ def population_weights(population, gto):
     return out
 
 
-def start_worker(batch, gto):
+def start_worker(batch, gto, safe=False):
     bundle = joblib.load(BUNDLE)
+    _worker["safe"] = safe
     _worker["bp"] = load_blueprint(batch)
     _worker["bundle"] = bundle
     _worker["model"] = ActionModel(bundle["model"], "gbm", True, bundle["priors"])
@@ -214,9 +215,10 @@ def make_hero(name):
     bp = _worker["bp"]
     if name == "gto":
         return GtoBot(bp)
+    safe = _worker["safe"]
     if name == "reads_population":
-        return ReadsBot(bp, FixedReads(_worker["population"]))
-    return ReadsBot(bp, OnlineReads(_worker["population"], _worker["gto"]))
+        return ReadsBot(bp, FixedReads(_worker["population"]), within_support=safe)
+    return ReadsBot(bp, OnlineReads(_worker["population"], _worker["gto"]), within_support=safe)
 
 
 class Recorder:
@@ -354,7 +356,7 @@ def fidelity(done, bundle):
     return summary, table
 
 
-def run(name, matches=4, deals=2500, seed=0, workers=None, batch=None, opponents=None, lbr_matches=8, lbr_deals=1000):
+def run(name, matches=4, deals=2500, seed=0, workers=None, batch=None, opponents=None, lbr_matches=8, lbr_deals=1000, safe=False):
     began = time.time()
     if workers is None:
         workers = max(1, (os.cpu_count() or 2) - 1)
@@ -369,7 +371,7 @@ def run(name, matches=4, deals=2500, seed=0, workers=None, batch=None, opponents
     # the reads heroes are the slow ones, so they go first
     tasks = [(o, h, m, deals, seed) for h in reversed(HEROES) for o in opponents for m in range(matches)]
     done = []
-    with ProcessPoolExecutor(workers, initializer=start_worker, initargs=(batch, gto)) as pool:
+    with ProcessPoolExecutor(workers, initializer=start_worker, initargs=(batch, gto, safe)) as pool:
         futures = [pool.submit(run_match, t) for t in tasks]
         for future in as_completed(futures):
             done.append(future.result())
@@ -377,9 +379,11 @@ def run(name, matches=4, deals=2500, seed=0, workers=None, batch=None, opponents
                 print(f"[exp3 {name}] {len(done)}/{len(tasks)} matches, {time.time() - began:.0f}s", flush=True)
 
     out = summarize(done, opponents)
-    lbr = exploitability(matches=lbr_matches, deals=lbr_deals, workers=workers)
-    out["exploitability"] = {str(b): e for b, e in lbr.items()}
-    print(f"[exp3 {name}] local best response done, {time.time() - began:.0f}s", flush=True)
+    out["within_support"] = safe
+    if lbr_matches:
+        lbr = exploitability(matches=lbr_matches, deals=lbr_deals, workers=workers)
+        out["exploitability"] = {str(b): e for b, e in lbr.items()}
+        print(f"[exp3 {name}] local best response done, {time.time() - began:.0f}s", flush=True)
     fit, table = fidelity(done, bundle)
     out.update(
         {
@@ -404,7 +408,8 @@ def run(name, matches=4, deals=2500, seed=0, workers=None, batch=None, opponents
     )
     plots.exp3_versus_gto(out, exp1.RESULTS / "figures" / f"exp3_{name}.png")
     plots.exp3_curve(out, exp1.RESULTS / "figures" / f"exp3_{name}_curve.png")
-    plots.exp3_exploitability(out, exp1.RESULTS / "figures" / f"exp3_{name}_lbr.png")
+    if lbr_matches:
+        plots.exp3_exploitability(out, exp1.RESULTS / "figures" / f"exp3_{name}_lbr.png")
     return out
 
 

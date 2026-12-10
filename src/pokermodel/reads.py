@@ -179,13 +179,18 @@ class ReadsBot:
     support: blueprint probability below which an action counts as one the
     blueprint doesn't play with this hand; for those we also charge the
     look-ahead's own estimate of what they lose against the blueprint.
+    within_support: never take those actions at all, only shift between
+    the ones the blueprint plays. At equilibrium those are all worth the
+    same against the blueprint, so this can't cost anything against a GTO
+    opponent, while the look-ahead is badly optimistic about the others.
     """
 
-    def __init__(self, blueprint, reads, margin=0.03, support=0.05):
+    def __init__(self, blueprint, reads, margin=0.03, support=0.05, within_support=False):
         self.bp = blueprint
         self.reads = reads
         self.margin = margin
         self.support = support
+        self.within_support = within_support
         self.classes = Classes(blueprint)
         self.deviations = 0
         self.decisions = 0
@@ -257,7 +262,10 @@ class ReadsBot:
         best_played = gto_values[played].max()
         score = read_values - gto_values
         unplayed = ~played
-        score[unplayed] = read_values[unplayed] - np.maximum(gto_values[unplayed], best_played)
+        if self.within_support:
+            score[unplayed] = -np.inf
+        else:
+            score[unplayed] = read_values[unplayed] - np.maximum(gto_values[unplayed], best_played)
         # measured against the actions the blueprint really plays here, so a
         # read that matches the blueprint never moves us
         base = (gto[played] @ score[played]) / gto[played].sum()

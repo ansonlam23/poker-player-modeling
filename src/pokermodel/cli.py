@@ -92,7 +92,17 @@ def cmd_exp3(args):
         exp3.build_bundle(exp3.headsup_groups(), max_train=args.max_train)
     if args.fit_only:
         return
-    out = exp3.run(args.name, matches=args.matches, deals=args.deals, seed=args.seed, workers=args.workers, batch=args.batch, opponents=args.opponents)
+    out = exp3.run(
+        args.name,
+        matches=args.matches,
+        deals=args.deals,
+        seed=args.seed,
+        workers=args.workers,
+        batch=args.batch,
+        opponents=args.opponents,
+        lbr_matches=args.lbr_matches,
+        safe=args.safe,
+    )
     for opponent, e in out["opponents"].items():
         line = f"{opponent:10s} gto {e['winrates']['gto']['bb_per_100']:+7.1f}"
         for hero, d in e["versus_gto"].items():
@@ -132,6 +142,8 @@ def build_parser():
     p.add_argument("--workers", type=int, default=None)
     p.add_argument("--batch", type=int, default=None, help="blueprint checkpoint (default: the latest)")
     p.add_argument("--opponents", nargs="*", default=None)
+    p.add_argument("--safe", action="store_true", help="reads heroes only shift between actions the blueprint plays")
+    p.add_argument("--lbr-matches", type=int, default=8, help="local best response matches per checkpoint (0 skips it)")
     p.set_defaults(func=cmd_exp3)
 
     p = sub.add_parser("ids", help="are the anonymized player IDs consistent?")

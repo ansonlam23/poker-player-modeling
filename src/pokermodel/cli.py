@@ -53,6 +53,24 @@ def cmd_showdowns(args):
     showdowns.extract(workers=args.workers)
 
 
+def cmd_exp4(args):
+    from pokermodel import exp4
+
+    opponents = None
+    if args.opponents:
+        opponents = args.opponents.split(",")
+    exp4.run(args.name, matches=args.matches, deals=args.deals, seed=args.seed, workers=args.workers, opponents=opponents)
+
+
+def cmd_ranges(args):
+    from pokermodel import rangefit
+
+    if args.check:
+        rangefit.check(n_hands=args.hands)
+        return
+    rangefit.fit_side(args.side, n_hands=args.hands, iterations=args.iterations)
+
+
 def cmd_ids(args):
     from pokermodel import ids
 
@@ -155,6 +173,22 @@ def build_parser():
     p = sub.add_parser("showdowns", help="heads-up hands with the cards players showed (writes under data/)")
     p.add_argument("--workers", type=int, default=2)
     p.set_defaults(func=cmd_showdowns)
+
+    p = sub.add_parser("exp4", help="heads-up: GTO vs GTO plus a range read")
+    p.add_argument("--name", default="hu100")
+    p.add_argument("--matches", type=int, default=4)
+    p.add_argument("--deals", type=int, default=2500)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--workers", type=int, default=None)
+    p.add_argument("--opponents", default=None, help="comma-separated, default all")
+    p.set_defaults(func=cmd_exp4)
+
+    p = sub.add_parser("ranges", help="fit a range model on half the heads-up players (or --check it)")
+    p.add_argument("--side", choices=["a", "b"], default="a", help="a: the hero's model, b: the clones'")
+    p.add_argument("--hands", type=int, default=250_000)
+    p.add_argument("--iterations", type=int, default=4)
+    p.add_argument("--check", action="store_true", help="score the a model on b players' hands")
+    p.set_defaults(func=cmd_ranges)
 
     p = sub.add_parser("ids", help="are the anonymized player IDs consistent?")
     p.set_defaults(func=cmd_ids)

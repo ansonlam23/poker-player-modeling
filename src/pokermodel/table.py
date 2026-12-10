@@ -212,6 +212,9 @@ class Deal:
         while self.street < 3 and len(self.live()) > 1:
             self.next_street()
             self.betting_round(0)
+        if len(self.live()) > 1:
+            # everyone left shows at showdown; bots that learn from shown hands read this
+            self.hand.extra["shown"] = {s: list(self.holes[s]) for s in self.live()}
         return self.settle()
 
     def settle(self):

@@ -10,6 +10,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
 
 SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]
 TEXT = "#191919"
@@ -157,7 +158,11 @@ HERO_LABELS = {
     "gto": "GTO (blueprint)",
     "reads_population": "GTO + population read",
     "reads_player": "GTO + read of this player",
+    "range_population": "GTO + population range read",
+    "range_player": "GTO + range read of this player",
+    "range_player_safe": "same, within the blueprint's support",
 }
+RANGE_HEROES = ["range_population", "range_player", "range_player_safe"]
 
 
 def interval_rows(ax, rows, color, offset, label):
@@ -240,3 +245,107 @@ def exp3_exploitability(result, path):
         ax.annotate(f"{entries[b]['bb_per_100']:+.0f}", (int(b), entries[b]["bb_per_100"]), xytext=(0, 8), textcoords="offset points", ha="center", fontsize=8, color=TEXT)
     ax.axhline(0, color=MUTED, linewidth=1)
     finish(fig, ax, "Local best response vs the blueprint", "training batches (49M iterations each)", "LBR win rate (bb/100, 95% CI)", path)
+
+
+def range_calibration(wheres, path):
+    """Where each shown hand fell in the range the model gave that player: flat means calibrated."""
+    labels = {"model": "range model (EM)", "shown_only": "fit on shown hands only"}
+    fig, ax = new_axes(6.4, 3.8)
+    edges = np.linspace(0, 1, 11)
+    centers = (edges[:-1] + edges[1:]) / 2
+    width = 0.04
+    for k, (name, values) in enumerate(wheres.items()):
+        counts, _ = np.histogram(values, bins=edges)
+        share = counts / max(counts.sum(), 1)
+        ax.bar(centers + (k - 0.5) * width, share, width=width, color=SERIES[k + 1], label=labels.get(name, name))
+    ax.axhline(0.1, color=MUTED, linewidth=1, linestyle="--")
+    ax.set_xlabel("where the shown hand fell in the predicted range (0 = weakest)", color=TEXT, fontsize=10)
+    ax.set_ylabel("share of showdowns", color=TEXT, fontsize=10)
+    ax.set_title("Range calibration on players the model never saw", loc="left", color=TEXT, fontsize=11)
+    ax.legend(frameon=False, fontsize=8, labelcolor=TEXT)
+    fig.tight_layout()
+    fig.savefig(path, facecolor="white")
+    plt.close(fig)
+
+
+def exp4_versus_gto(result, path):
+    """Each range hero minus the blueprint on the same deals, one row per opponent."""
+    names = list(result["opponents"])
+    fig, ax = plt.subplots(figsize=(8, 0.34 * len(names) + 1.8), dpi=150)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    ax.tick_params(colors=MUTED, labelcolor=TEXT, labelsize=9)
+    ax.grid(axis="x", color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+    for k, hero in enumerate(RANGE_HEROES):
+        rows = [(i, result["opponents"][n]["versus_gto"][hero]) for i, n in enumerate(names)]
+        interval_rows(ax, rows, SERIES[k + 1], (k - 1) * 0.22, HERO_LABELS[hero])
+    ax.axvline(0, color=MUTED, linewidth=1)
+    ax.set_yticks(range(len(names)))
+    ax.set_yticklabels(names)
+    ax.set_ylim(-0.6, len(names) - 0.4)
+    ax.invert_yaxis()
+    ax.set_title("Range read minus GTO, same deals (bb/100, 95% CI)", loc="left", color=TEXT, fontsize=11)
+    ax.legend(frameon=False, fontsize=8, labelcolor=TEXT, loc="upper center", bbox_to_anchor=(0.5, -0.03), ncol=3)
+    fig.tight_layout()
+    fig.savefig(path, facecolor="white", bbox_inches="tight")
+    plt.close(fig)
+
+
+def exp4_curve(result, path):
+    """Range heroes minus GTO by how far into the match we are, one panel per opponent family."""
+    families = [f for f in ("cartoons", "clones", "range_clones") if f in result["curves"]]
+    fig, axes = plt.subplots(1, len(families), figsize=(5 * len(families), 4.0), dpi=150, squeeze=False, sharey=True)
+    for ax, family in zip(axes[0], families):
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        ax.tick_params(colors=MUTED, labelcolor=TEXT, labelsize=9)
+        ax.grid(axis="y", color=GRID, linewidth=0.8)
+        ax.set_axisbelow(True)
+        for k, hero in enumerate(RANGE_HEROES):
+            rows = result["curves"][family][hero]
+            xs = [(r["hands_from"] + r["hands_to"]) / 2 for r in rows]
+            ax.fill_between(xs, [r["low"] for r in rows], [r["high"] for r in rows], color=SERIES[k + 1], alpha=0.10, linewidth=0)
+            ax.plot(xs, [r["bb_per_100"] for r in rows], color=SERIES[k + 1], linewidth=2, marker="o", markersize=4, markeredgecolor="white", markeredgewidth=1, label=HERO_LABELS[hero])
+        ax.axhline(0, color=MUTED, linewidth=1)
+        ax.set_title(f"vs {family.replace('_', ' ')}", loc="left", color=TEXT, fontsize=11)
+        ax.set_xlabel("hands into the match", color=TEXT, fontsize=10)
+    axes[0][0].set_ylabel("range read minus GTO (bb/100)", color=TEXT, fontsize=10)
+    axes[0][0].legend(frameon=False, fontsize=8, labelcolor=TEXT)
+    fig.tight_layout(w_pad=2)
+    fig.savefig(path, facecolor="white")
+    plt.close(fig)
+
+
+def range_shapes(by_strength, path):
+    """The range model's action chances by hand strength on the river, checked to and facing a bet."""
+    titles = {"river_free": "River, checked to", "river_facing": "River, facing a bet"}
+    actions = ["fold", "check / call", "small bet or raise", "medium bet or raise", "large bet or raise"]
+    fig, axes = plt.subplots(1, len(by_strength), figsize=(5.2 * len(by_strength), 3.8), dpi=150, squeeze=False, sharey=True)
+    for ax, (context, rows) in zip(axes[0], by_strength.items()):
+        rows = np.array(rows)
+        xs = (np.arange(10) + 0.5) / 10
+        bottom = np.zeros(10)
+        for a in range(rows.shape[1]):
+            if rows[:, a].max() < 0.005:
+                continue
+            ax.bar(xs, rows[:, a], width=0.098, bottom=bottom, color=SERIES[a], label=actions[a], edgecolor="white", linewidth=1)
+            bottom += rows[:, a]
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        ax.tick_params(colors=MUTED, labelcolor=TEXT, labelsize=9)
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 1)
+        ax.set_title(titles.get(context, context), loc="left", color=TEXT, fontsize=11)
+        ax.set_xlabel("made-hand rank on the river (0 = weakest)", color=TEXT, fontsize=10)
+    axes[0][0].set_ylabel("share of hands", color=TEXT, fontsize=10)
+    found = {}
+    for ax in axes[0]:
+        for handle, label in zip(*ax.get_legend_handles_labels()):
+            found[label] = handle
+    labels = [a for a in actions if a in found]
+    fig.legend([found[a] for a in labels], labels, frameon=False, fontsize=8, labelcolor=TEXT, loc="lower center", ncol=len(labels), bbox_to_anchor=(0.5, -0.02))
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    fig.savefig(path, facecolor="white")
+    plt.close(fig)
+

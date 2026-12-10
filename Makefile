@@ -2,7 +2,7 @@
 MAIN = PS-2009-07-01_2009-07-23_25NLH
 REPLICATIONS = PTY-2009-07-01_2009-07-23_25NLH ONG-2009-07-01_2009-07-23_400NLH
 
-.PHONY: test data data-all exp1 replications ids sim notebook replay solver blueprint exp3 showdowns
+.PHONY: test data data-all exp1 replications ids sim notebook replay solver blueprint exp3 showdowns ranges exp4
 
 test:
 	uv run pytest -q
@@ -48,6 +48,16 @@ exp3:
 # heads-up hands with shown cards, for learning ranges (needs data-all; iPoker is skipped, it never records them)
 showdowns:
 	uv run pokermodel showdowns
+
+# range models for each half of the players (about 30 minutes each), then the check on the other half
+ranges: showdowns
+	uv run pokermodel ranges --side a
+	uv run pokermodel ranges --side b
+	uv run pokermodel ranges --check
+
+# Experiment 4: GTO vs GTO plus a range read (needs blueprint, exp3 and ranges)
+exp4:
+	uv run pokermodel exp4
 
 notebook:
 	uv run jupyter nbconvert --to notebook --execute --inplace notebooks/experiment1.ipynb

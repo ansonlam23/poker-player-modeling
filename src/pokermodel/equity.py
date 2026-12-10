@@ -39,18 +39,20 @@ def library():
     floats = np.ctypeslib.ndpointer(dtype=np.float64, flags="C_CONTIGUOUS")
     longs = np.ctypeslib.ndpointer(dtype=np.int64, flags="C_CONTIGUOUS")
     lib.score_rows.argtypes = [ints, ctypes.c_int, longs]
+    lib.score_rows_n.argtypes = [ints, ctypes.c_int, ctypes.c_int, longs]
     lib.equity_vs_all.argtypes = [ctypes.c_int, ctypes.c_int, ints, ctypes.c_int, ints, ctypes.c_int, ctypes.c_int, floats, floats]
     _lib = lib
     return lib
 
 
 def scores(rows):
+    """Score of each row of 5, 6 or 7 cards (best five; higher wins)."""
     rows = np.ascontiguousarray(rows, dtype=np.int32)
     lib = library()
     if lib is None:
         return score7(rows)
     out = np.empty(len(rows), dtype=np.int64)
-    lib.score_rows(rows, len(rows), out)
+    lib.score_rows_n(rows, len(rows), rows.shape[1], out)
     return out
 
 

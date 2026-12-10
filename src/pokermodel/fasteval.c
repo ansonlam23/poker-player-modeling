@@ -33,12 +33,13 @@ static int top(int mask, int n, int *out) {
     return found;
 }
 
-static int64_t score7(const int *cards) {
+/* best five of n cards, 5 <= n <= 7 */
+static int64_t score_n(const int *cards, int n) {
     int counts[13] = {0};
     int suit_counts[4] = {0};
     int suit_masks[4] = {0};
     int present = 0;
-    for (int i = 0; i < 7; i++) {
+    for (int i = 0; i < n; i++) {
         int r = cards[i] >> 2;
         int s = cards[i] & 3;
         counts[r]++;
@@ -114,8 +115,16 @@ static int64_t score7(const int *cards) {
     return encode(0, s, 5);
 }
 
+static int64_t score7(const int *cards) {
+    return score_n(cards, 7);
+}
+
 void score_rows(const int *cards, int n, int64_t *out) {
     for (int i = 0; i < n; i++) out[i] = score7(cards + 7 * i);
+}
+
+void score_rows_n(const int *cards, int n, int width, int64_t *out) {
+    for (int i = 0; i < n; i++) out[i] = score_n(cards + width * i, width);
 }
 
 /* Hero's showdown results against every hole-card pair (hi, lo with lo < hi,

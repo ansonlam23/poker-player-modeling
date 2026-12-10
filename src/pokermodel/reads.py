@@ -254,9 +254,8 @@ class ReadsBot:
             return sample(gto, self.rng)
         eq = self.equity_for(spot.hole, spot.board)
         hero_in = chips_in(node, spot)
-        weights = self.reads.weights()
-        read_values = self.values(index, eq, mine / mine.sum(), hero_in, spot.board, weights)
-        gto_values = self.values(index, eq, theirs / theirs.sum(), hero_in, spot.board, None)
+        read_values = self.values(index, eq, mine / mine.sum(), hero_in, spot.board, True)
+        gto_values = self.values(index, eq, theirs / theirs.sum(), hero_in, spot.board, False)
 
         played = gto >= self.support
         best_played = gto_values[played].max()
@@ -283,13 +282,15 @@ class ReadsBot:
             self.equity_key = key
         return self.equity
 
-    def replies(self, index, board, weights):
+    def replies(self, index, board, use_read):
+        """(1326, children) chance of each reply at node `index`, under the read or the plain blueprint."""
         probs = self.bp.all_probs(index, board)
-        if weights is None or len(self.bp.nodes[index].children) < 2:
+        if not use_read or len(self.bp.nodes[index].children) < 2:
             return probs
+        weights = self.reads.weights()
         return tilt(probs, self.classes(index), weights[context_of(self.bp.nodes[index])])
 
-    def values(self, index, eq, w, hero_in, board, weights):
+    def values(self, index, eq, w, hero_in, board, use_read):
         """Chips each action wins from here on, if the hand checks down after the opponent's reply."""
         nodes = self.bp.nodes
         node = nodes[index]
@@ -307,7 +308,7 @@ class ReadsBot:
             child = node.children[k]
             bet_to = nodes[child].bet_to
             put = bet_to - hero_in
-            replies = self.replies(child, board, weights)
+            replies = self.replies(child, board, use_read)
             value = 0.0
             for j, reply in enumerate(nodes[child].kinds):
                 share = w * replies[:, j]
@@ -346,5 +347,5 @@ class LocalBestResponse(ReadsBot):
             return sample(gto, self.rng)
         eq = self.equity_for(spot.hole, spot.board)
         hero_in = chips_in(node, spot)
-        values = self.values(index, eq, theirs / theirs.sum(), hero_in, spot.board, None)
+        values = self.values(index, eq, theirs / theirs.sum(), hero_in, spot.board, False)
         return int(np.argmax(values))

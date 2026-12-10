@@ -38,7 +38,7 @@ from pokermodel.bots import ActionModel, CloneBot, profiles_from
 from pokermodel.build import PROCESSED
 from pokermodel.headsup import GtoBot, TreeClone, deal_rng, play_match
 from pokermodel.ranges import Ranges
-from pokermodel.reads import CARTOONS, Classes, FixedReads, LocalBestResponse, OnlineReads, ReadsBot, TiltedBot, cartoon, context_of, ones
+from pokermodel.reads import AGGRESSIVE, CARTOONS, FOLDS, PASSIVE, Classes, FixedReads, LocalBestResponse, OnlineReads, ReadsBot, TiltedBot, cartoon, context_of, ones
 from pokermodel.strength import load_or_build
 from pokermodel.table import play_hand
 from pokermodel.walk import CONTEXT_ACTIONS, CONTEXTS
@@ -169,11 +169,24 @@ def gto_freq(bp, deals=20_000, seed=99):
 
 
 def population_weights(population, gto):
-    """How much more (or less) often the population takes each class than the blueprint does."""
+    """How much more (or less) often the population folds, checks or calls, and bets than the blueprint does.
+
+    Bet sizes are pooled: real players make sizes the tree doesn't have (min-raises
+    above all), so per-size ratios would compare things that don't line up. Every
+    bet size gets the overall aggression ratio.
+    """
+    coarse = []
+    for freq in (population, gto):
+        coarse.append(np.stack([freq[:, FOLDS], freq[:, PASSIVE], freq[:, AGGRESSIVE].sum(axis=1)], axis=1))
+    ratio = np.ones_like(coarse[0])
+    both = (coarse[0] > 0) & (coarse[1] > 0)
+    ratio[both] = coarse[0][both] / coarse[1][both]
+    ratio = np.clip(ratio, *POPULATION_WEIGHTS)
     out = np.ones_like(population)
-    both = (population > 0) & (gto > 0)
-    out[both] = population[both] / gto[both]
-    return np.clip(out, *POPULATION_WEIGHTS)
+    out[:, FOLDS] = ratio[:, 0]
+    out[:, PASSIVE] = ratio[:, 1]
+    out[:, AGGRESSIVE] = ratio[:, 2:3]
+    return out
 
 
 def start_worker(batch, gto):

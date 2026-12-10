@@ -193,13 +193,13 @@ def exp3_versus_gto(result, path):
         ax.axvline(0, color=MUTED, linewidth=1)
         ax.set_title(title, loc="left", color=TEXT, fontsize=11)
         if len(series) == 2:
-            ax.legend(frameon=False, fontsize=8, labelcolor=TEXT, loc="lower right")
+            ax.legend(frameon=False, fontsize=8, labelcolor=TEXT, loc="upper center", bbox_to_anchor=(0.5, -0.04), ncol=2)
     axes[0].set_yticks(range(len(names)))
     axes[0].set_yticklabels(names)
     axes[0].set_ylim(-0.6, len(names) - 0.4)
     axes[0].invert_yaxis()
     fig.tight_layout(w_pad=2)
-    fig.savefig(path, facecolor="white")
+    fig.savefig(path, facecolor="white", bbox_inches="tight")
     plt.close(fig)
 
 

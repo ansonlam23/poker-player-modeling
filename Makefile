@@ -40,8 +40,10 @@ solver:
 blueprint: solver
 	scripts/build_blueprint.sh
 
+# the main run, then the follow-up with reads kept within the blueprint's support
 exp3:
 	uv run pokermodel exp3 --fit
+	uv run pokermodel exp3 --name hu100_safe --safe --seed 1 --lbr-matches 0
 
 notebook:
 	uv run jupyter nbconvert --to notebook --execute --inplace notebooks/experiment1.ipynb

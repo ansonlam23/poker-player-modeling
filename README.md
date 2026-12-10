@@ -2,10 +2,13 @@
 
 Can a model predict a poker player's next action better if it knows that
 player's history, compared to a model that treats everyone as the average
-player? And does exploiting those predictions win more than a bot that
-doesn't model anyone?
+player? Does exploiting those predictions win more than a bot that
+doesn't model anyone? And heads-up, does a GTO bot gain anything by reading
+its opponent?
 
 **Short answer from 4.36 million real PokerStars 25NL hands (2009):** yes for prediction. A gradient-boosted model that also sees a player's earlier hands has **9.8% lower log loss on players it never trained on** than the same model without history. Most of that benefit arrives within 50 to 100 hands of a player, and it is still growing past 1,000. The winnings question is answered only in simulation, against clones of real players, so treat it as a first look. A bot that exploits a population model's predictions wins **13.9 bb/100 more** than the same bot without them (95% CI +1.7 to +26.1). Feeding the exploit each opponent's own history **adds nothing measurable** on top of that (-2.5 bb/100, CI -11.6 to +6.7), partly because the simulated opponents copy real players' preflop style much better than their postflop style.
+
+**Heads-up (Experiment 3):** a GTO bot trained here (a heads-up 100bb blueprint, 1.1B iterations of MCCFR) plays bots with one leak each and clones of 12 real heads-up regulars, 20,000 hands per matchup. Adding a read of the opponent wins **+27 bb/100** against the leaky bots and costs nothing measurable against a GTO opponent. Against the clones it doesn't help: the version that leaves the blueprint lost **38 bb/100** to plain GTO, and the version that only reweights the blueprint's own moves tied it (+0.2, CI -5.0 to +5.4). Plain GTO beat every clone by 29 to 54 bb/100 by itself.
 
 More detail: [FINDINGS.md](FINDINGS.md) (results), [DECISIONS.md](DECISIONS.md) (every judgment call, one line each), [PROGRESS.md](PROGRESS.md) (build log and next steps), [notebooks/experiment1.ipynb](notebooks/experiment1.ipynb) (the analysis).
 
@@ -95,6 +98,26 @@ So the predictions are worth money against these opponents. In this setup, thoug
 
 On a small set of private PokerNow home games (747 hands, not in the repo), the PS 25NL models still transfer: the player-aware model has 4.9% lower log loss than the population model.
 
+### Heads-up: GTO vs GTO plus reads
+
+**The GTO bot** is a heads-up 100bb blueprint trained here with [slumbot2019](https://github.com/ericgjackson/slumbot2019) (patched): all 169 preflop hand classes, 2,000 buckets on the flop and turn, exact river strength, a handful of bet sizes plus all-in, and 1.13B iterations of external-sampling MCCFR (7 hours on a laptop). Local best response, a fast lower bound on exploitability, beats it by about 100 bb/100 at every checkpoint, so it's a decent approximation of GTO, not a perfect one.
+
+**Opponents:** 4 *cartoons* (the blueprint with one leak: calls too much, folds too much, too aggressive, too passive), the blueprint itself as a safety check, and *clones* of 12 HandHQ heads-up regulars the model never trained on (a player-aware GBM; their action frequencies match the real players' with correlation 0.97). **Heroes:** the blueprint; the blueprint plus a read of the average HandHQ player; and the blueprint plus a read of this opponent, learned during the match. A read is the blueprint tilted per situation toward what the opponent does more or less often, and the hero leaves the blueprint only where a one-step look-ahead says the read changes the answer by more than 3% of the pot. Each hero plays 20,000 hands against each opponent on the same duplicate deals, so every reads hero is compared with GTO hand by hand.
+
+![reads minus GTO per opponent](results/figures/exp3_hu100.png)
+
+| reads minus GTO, same deals (bb/100, 95% CI) | population read | read of this player |
+|---|---|---|
+| vs a GTO opponent (safety check) | -2.3 [-20.0, +15.4] | +5.5 [-12.8, +23.9] |
+| vs the 4 leaky cartoons, pooled | +1.0 [-8.0, +10.1] | **+27.1 [+16.8, +37.4]** |
+| vs the 12 clones, pooled | **-14.8 [-19.9, -9.7]** | **-38.0 [-45.4, -30.7]** |
+| *follow-up, reads only reweight the blueprint's own moves:* | | |
+| vs a GTO opponent | +5.5 [-10.4, +21.4] | +6.1 [-9.9, +22.1] |
+| vs the 4 leaky cartoons, pooled | -0.5 [-8.6, +7.6] | +3.9 [-4.4, +12.3] |
+| vs the 12 clones, pooled | **-8.2 [-12.7, -3.7]** | +0.2 [-5.0, +5.4] |
+
+Against the cartoons the per-player read is ahead after about 500 hands and stays ahead (+68 against the maniac). Against the clones it lost, mostly by making moves the blueprint never makes with that hand (3-betting K3o, say) on small differences in the read that a one-step look-ahead can't price. The follow-up, decided after seeing that and run on fresh deals, allows only moves the blueprint itself plays with the hand. That stops the losses, and the edge against the cartoons goes with it. The read model here (one weight per situation and action class) is the weak link: real players' deviations from GTO aren't a uniform tilt of it. Details, the exploitability check and caveats: [FINDINGS.md](FINDINGS.md#5-heads-up-does-gto-plus-reads-beat-gto).
+
 ## Reproduce
 
 Needs [uv](https://docs.astral.sh/uv/). Python 3.12 and every package version are pinned in `uv.lock`.
@@ -115,6 +138,16 @@ Results land in `results/exp1_ps25.json` and `results/figures/`. Other targets:
 - `make replay`: PokerNow, local logs only
 
 It runs on a 16 GB laptop: decision rows are sampled from 20% of hands, and training and test sets are capped at 1.5M rows each.
+
+Experiment 3 needs a C++ compiler and about 17 GB of disk:
+
+```
+make solver      # clone slumbot2019 at a pinned commit, apply solver/slumbot2019.patch, build
+make blueprint   # card abstraction, betting tree, then 23 training batches (about 7.5 hours on 7 cores, mostly training)
+make exp3        # fit the clone model (needs make data-all), local best response and both runs (about 3 hours)
+```
+
+Training keeps checkpoints 1, 5, 11 and 23 under `data/solver/` and can be resumed with `scripts/train_blueprint.sh FIRST LAST`. Results land in `results/exp3_hu100.json` and `results/exp3_hu100_safe.json`.
 
 ## PokerNow: replay, and what a live test would take
 
@@ -138,6 +171,7 @@ There is deliberately **no auto-play**. A live test would need:
 - **The hand-end rule is an approximation.** Hands only have start times. It's conservative (a hand waits for the next one at its table), but a long hand at a table nobody returns to can wait up to 10 minutes longer than it needed to.
 - **The simulation is a sandbox.** Clones act in strength order within their range, and the hero's range reading assumes exactly that, so it's a best case for range reading. Clones don't adapt, so nobody counter-exploits the exploiter. Equities use a random-hand model. See the caveats in the simulation section.
 - **No sequence model.** Running stats plus gradient boosting are already strong here. An embedding or sequence model of each player (ideas in PROGRESS.md) is the natural next step.
+- **Experiment 3's GTO is approximate and its reads are simple.** The blueprint loses about 100 bb/100 to local best response. The reads see only action frequencies (no showdown cards) and look one action ahead. Clones are models of real players and don't adapt, and every bet is a size the tree has, so nothing tests how the blueprint handles off-tree bets.
 
 ## Related work
 
@@ -147,6 +181,9 @@ There is deliberately **no auto-play**. A live test would need:
 - Johanson, Zinkevich, Bowling (2007), *Computing Robust Counter-Strategies*, NIPS; Johanson & Bowling (2009), *Data Biased Robust Counter Strategies*, AISTATS. Exploit a model only as far as the data supports.
 - Ganzfried & Sandholm (2011), *Game Theory-Based Opponent Modeling in Large Imperfect-Information Games* (DBBR), AAMAS. The inspiration for the capped exploit layer.
 - Wu et al. (2021), *L2E: Learning to Exploit Your Opponent*, arXiv:2102.09381.
+- Lanctot, Waugh, Zinkevich, Bowling (2009), *Monte Carlo Sampling for Regret Minimization in Extensive Games*, NIPS. External-sampling MCCFR, which trains the blueprint, via Eric Jackson's slumbot2019.
+- Lisý & Bowling (2017), *Equilibrium Approximation Quality of Current No-Limit Poker Bots*, arXiv:1612.07547. Local best response.
+- Ganzfried & Sandholm (2015), *Safe Opponent Exploitation*, ACM TEAC. Exploiting without giving up the equilibrium's guarantee.
 - Caen, Winands, Soemers (2026), *StratFormer*, arXiv:2604.25796.
 - Kim (2024), *Recording and Describing Poker Hands* (PHH), IEEE CoG; Kim, *PokerKit*, IEEE Transactions on Games.
 
@@ -165,6 +202,12 @@ src/pokermodel/
   table.py      simulation table    cards.py  evaluator, equity   strength.py, ranges.py
   bots.py       clone, baseline and exploit bots     sim.py  Experiment 2
   fastgbm.py    fast one-row GBM predictions
+  abstraction.py  card abstraction files for the solver   blueprint.py  read the trained strategy
+  headsup.py    heads-up matches on the solver's tree     reads.py  tilted-blueprint reads, reads bot, LBR
+  equity.py, fasteval.c  equity against all 1,326 hands (C, with a numpy fallback)
+  exp3.py       Experiment 3
+solver/         slumbot2019 patch, parameter files, two small C++ checkers used by the tests
+scripts/        solver setup, blueprint build and training, git hooks, privacy check
 tests/          pytest (fast by default; -m slow for real data)
 notebooks/      experiment1.ipynb
 results/        JSON results and figures (models and logs are not committed)

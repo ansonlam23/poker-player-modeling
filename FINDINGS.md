@@ -167,3 +167,74 @@ What this does and doesn't say:
 ## 4. PokerNow home games (aggregate only)
 
 The PS 25NL models were also run over a small set of private PokerNow logs, which are not in the repo: 747 hands, 6,584 decisions, 146 players. Each player's history came only from earlier hands. **The player-aware model had 4.9% lower log loss** (0.989 to 0.941), even though the models were trained on 2009 online play. For 6 of the 7 players with 100+ decisions, it did better than the population model. The per-player breakdown stays on the local machine (`pokermodel replay`).
+
+## 5. Heads-up: does GTO plus reads beat GTO?
+
+**Not against realistic opponents, with the reads built here.** Reads beat the blueprint clearly against bots that have a simple leak (+27 bb/100), and cost nothing measurable against a GTO opponent. Against clones of real heads-up players, the version that may leave the blueprint lost 38 bb/100 to plain GTO. The version that stays within the blueprint's support tied it (+0.2 bb/100, CI -5.0 to +5.4). Plain GTO beat every clone by 29 to 54 bb/100 on its own.
+
+### The GTO bot
+
+`scripts/build_blueprint.sh` builds a heads-up 100bb blueprint with slumbot2019 (patched, see DECISIONS.md):
+
+- **Abstraction.** All 169 preflop hand classes; 2,000 k-means buckets on the flop and on the turn; one bucket per distinct river hand strength (1,950). Bets: 2bb or 3bb opens, a pot-sized 3-bet, a 0.75-pot 4-bet, then all-in; on later streets 0.33, 0.75 or 1.25 pot, a 0.75-pot raise, then all-in. All-in is always allowed. 56,458 betting nodes.
+- **Training.** External-sampling MCCFR, 23 batches of 49M iterations (about 1.13B in all), 6 h 54 min on 7 threads of an M1 Pro with 16 GB.
+- **How good is it?** Local best response (Lisý & Bowling 2017) plays against it inside the same betting tree, looking one action ahead with exact equity against the blueprint's range. What it wins is a lower bound on how exploitable the blueprint is.
+
+![local best response](results/figures/exp3_hu100_lbr.png)
+
+| checkpoint | iterations | LBR win rate (bb/100) | 95% CI |
+|---|---|---|---|
+| batch 1 | 51M | +104 | [+77, +130] |
+| batch 5 | 247M | +109 | [+79, +138] |
+| batch 11 | 541M | +85 | [+55, +114] |
+| batch 23 | 1.13B | +105 | [+75, +135] |
+
+16,000 hands per checkpoint. The blueprint is quite exploitable, and more training didn't change that. A tally of 1,200 LBR hands shows how it wins: it almost never folds preflop (25 folds, in spots where the blueprint's own top choice was a fold 247 times), and it bets the flop in 535 spots where the blueprint's top choice was a bet in 290. The likely reason it doesn't improve: MCCFR trains the answer to a line about as often as the line comes up, and the blueprint rarely takes these aggressive lines itself, so its answers to them stay weak. Card abstraction adds error that no amount of training removes. Lisý & Bowling found the abstraction-based bots of 2016 very exploitable by the same method, and put most of it down to card abstraction. So "GTO" here means a decent, beatable approximation, and every reads hero sits on top of the same one.
+
+### Opponents and heroes
+
+- **Cartoons**: the blueprint with one leak each, as a weight on an action class (applied to each hand's probabilities, then renormalized). *station*: folding x0.3 when facing a bet. *nit*: folding x3 when facing a bet, betting x0.6 when nobody has bet. *maniac*: betting and raising x3. *passive*: betting and raising x0.3. *gto* is the blueprint itself (the safety check).
+- **Clones**: 12 heads-up regulars from HandHQ (strangers to the model, 800+ sampled heads-up decisions each), driven by a player-aware GBM trained on 1M of the 2.27M heads-up decisions (log loss on strangers 0.874). Their simulated action frequencies match the real players' (correlation 0.97 over 480 situation × action cells, mean absolute difference 0.04). Their bets snap to the nearest tree size in the class they chose.
+- **Heroes**: the blueprint (**GTO**); **GTO + population read**, which assumes every opponent plays like the average HandHQ heads-up player; and **GTO + read of this player**, which starts from the population read and learns the opponent as the match goes, counting the prior as 20 decisions per situation.
+
+Both reads model the opponent as the blueprint tilted by a weight per situation and action class, track the opponent's range under that model and under the blueprint, and score each action with a one-step look-ahead under each. They deviate only where the read changes the answer by more than 3% of the pot. Each hero plays 4 matches of 2,500 deals against each opponent; every deal is played twice with seats swapped, all-ins are scored by equity, and all heroes see the same deals, so each reads hero is compared with GTO hand by hand. That's **20,000 hands per opponent per hero**, and the heroes never play each other.
+
+### Main run
+
+![reads minus GTO per opponent](results/figures/exp3_hu100.png)
+
+| reads minus GTO, same deals (bb/100) | population read | read of this player |
+|---|---|---|
+| vs gto (safety check) | -2.3 [-20.0, +15.4] | +5.5 [-12.8, +23.9] |
+| vs the 4 leaky cartoons, pooled | +1.0 [-8.0, +10.1] | **+27.1 [+16.8, +37.4]** |
+| vs the 12 clones, pooled | **-14.8 [-19.9, -9.7]** | **-38.0 [-45.4, -30.7]** |
+
+Against the cartoons the per-player read wins most against the maniac (+68.0, CI +41.4 to +94.7), then nit (+17.5) and passive (+16.6), both just short of significance on their own. The population read doesn't help there, as expected: the cartoons don't play like the HandHQ population.
+
+How many hands until the edge shows? Against the cartoons, the per-player read is behind over the first 500 hands of a match (-23, CI -58 to +12) and ahead on average in every 500-hand stretch after that. Against the clones it never gets ahead.
+
+![reads minus GTO by hands into the match](results/figures/exp3_hu100_curve.png)
+
+**Why it lost to the clones.** The read of this player deviated at 29% of its decisions against the clones, against 7% against the cartoons. Replaying 600 hands against one clone (clone_07) showed where: most deviations were preflop 3-bets in place of a call or a fold, and about half of all deviations went to an action the blueprint plays under 5% of the time with that hand, such as a 3-bet with K3o that the blueprint folds every time. The trigger was a small difference in the read (the opponent 4-bets 7% of the time instead of 9%), which makes a 3-bet look good when the look-ahead assumes the hand checks down after one reply. Comparing against the blueprint's own look-ahead values cancels that blind spot for actions the blueprint plays, but not for actions it never plays with that hand, where the look-ahead is far too optimistic. Against a cartoon the read is exactly right, so this rarely hurts. Against a clone, whose deviations don't follow the tilted-blueprint pattern, it hurts a lot.
+
+### Follow-up: reads that stay within the blueprint's support
+
+Decided after seeing the main run (DECISIONS.md), and played on fresh deals: both reads heroes may only shift between actions the blueprint plays at least 5% of the time with this hand. At equilibrium those actions are all worth the same against the blueprint, so in theory this costs nothing against a GTO opponent.
+
+![follow-up, reads within support](results/figures/exp3_hu100_safe.png)
+
+| reads minus GTO, same deals (bb/100) | population read | read of this player |
+|---|---|---|
+| vs gto (safety check) | +5.5 [-10.4, +21.4] | +6.1 [-9.9, +22.1] |
+| vs the 4 leaky cartoons, pooled | -0.5 [-8.6, +7.6] | +3.9 [-4.4, +12.3] |
+| vs the 12 clones, pooled | **-8.2 [-12.7, -3.7]** | +0.2 [-5.0, +5.4] |
+
+The per-player read now deviates at 13% of decisions against clones (2.6% against cartoons) and no longer loses, but the edge against the cartoons is gone too: the maniac result fell from +68 to +0.9. That edge came from actions outside the blueprint's support, mostly calling down with hands the blueprint folds. Against the clones, the per-player read does better than the population read in 11 of 12 matchups, but its difference from GTO is significant for only one clone (clone_03, +20.7, CI +2.7 to +38.7), about what chance alone gives across 12 tests. Even within the support, the population read still loses 8 bb/100.
+
+### What this does and doesn't say
+
+- **Reads pay when the opponent model is right.** Against cartoons, which are exactly the tilted blueprint the reads assume, the per-player read found the leak within about 500 hands and won 27 bb/100 more than GTO.
+- **When the model is wrong, leaving the blueprint is expensive, and staying inside it buys nothing here.** Real players' deviations from GTO aren't a uniform tilt of the blueprint: a clone that bets more doesn't add the blueprint's bluffs and value hands in proportion. So the read's picture of their range is off, and the look-ahead acts on that wrong picture.
+- **Plain GTO is the bar to beat, and it's high.** It beats these clones by about 40 bb/100 without looking at them.
+- **It doesn't show that reads can't beat GTO against real players.** It shows that this opponent model (one weight per situation and action class) plus a one-step look-ahead isn't enough. The obvious improvements are a range model learned from showdowns, a look-ahead that plays out later streets (re-solving the subgame against the modeled opponent), and robust counter-strategies in the spirit of Johanson et al. (2007), which limit how far the hero trusts the model.
+- **Limits.** The clones are models of real players, not the people, and they don't adapt. The blueprint is exploitable (above). With 20,000 hands per matchup each clone's result is only good to about ±15 to ±30 bb/100; pooled over 12 clones it's about ±5 to ±7.

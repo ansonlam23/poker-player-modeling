@@ -1,9 +1,11 @@
 """A small no-limit hold'em table for the simulations.
 
 Seats use the PHH order (0 small blind, 1 big blind, ..., last is the
-button), so the action list goes straight into `walk` and every bot sees
-exactly the features the models were trained on. Chips are ints, 100 to a
-big blind. Tests replay hands through PokerKit's engine and compare stacks.
+button). Heads-up, seat 0 is the big blind and seat 1 the button, which
+posts the small blind, as PokerKit does it. The action list goes straight
+into `walk`, so every bot sees exactly the features the models were
+trained on. Chips are ints, 100 to a big blind. Tests replay hands through
+PokerKit's engine and compare stacks.
 """
 
 from dataclasses import dataclass, replace
@@ -58,8 +60,8 @@ class Spot:
 class Deal:
     def __init__(self, bots, names, deck, uid="sim", stacks=None):
         n = len(bots)
-        if n < 3:
-            raise ValueError("the table needs at least 3 seats")
+        if n < 2:
+            raise ValueError("the table needs at least 2 seats")
         self.n = n
         self.bots = bots
         start = [START_STACK] * n
@@ -102,8 +104,13 @@ class Deal:
         self.paid[seat] += amount
 
     def post_blinds(self):
-        self.put_in(0, SB)
-        self.put_in(1, BB)
+        if self.n == 2:
+            # heads-up the button (seat 1) posts the small blind, as in PokerKit
+            self.put_in(1, SB)
+            self.put_in(0, BB)
+        else:
+            self.put_in(0, SB)
+            self.put_in(1, BB)
         self.max_bet = max(self.bets)
         self.last_increment = BB
 
@@ -198,7 +205,10 @@ class Deal:
 
     def play(self):
         self.post_blinds()
-        self.betting_round(2 % self.n)
+        first = 2
+        if self.n == 2:
+            first = 1
+        self.betting_round(first % self.n)
         while self.street < 3 and len(self.live()) > 1:
             self.next_street()
             self.betting_round(0)

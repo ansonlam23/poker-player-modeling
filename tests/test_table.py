@@ -58,7 +58,7 @@ def pokerkit_stacks(hand, holes, n, stacks):
     return list(state.stacks)
 
 
-@pytest.mark.parametrize("n", [3, 6])
+@pytest.mark.parametrize("n", [2, 3, 6])
 def test_matches_pokerkit(n):
     rng = np.random.default_rng(n)
     for k in range(150):

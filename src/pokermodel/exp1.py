@@ -57,9 +57,9 @@ def is_stranger(player_id):
     return digest[0] / 256 < STRANGER_SHARE
 
 
-def load_group(group):
+def load_group(group, filters=None):
     folder = PROCESSED / group
-    dec = pd.read_parquet(folder / "decisions.parquet")
+    dec = pd.read_parquet(folder / "decisions.parquet", filters=filters)
     players = pd.read_parquet(folder / "players.parquet").set_index("player_code")
     codes = dec["player_code"].to_numpy()
     # categoricals keep millions of repeated 22-character ids cheap
@@ -74,8 +74,8 @@ def load_group(group):
     return dec
 
 
-def load(groups):
-    frames = [load_group(g) for g in groups]
+def load(groups, filters=None):
+    frames = [load_group(g, filters) for g in groups]
     cutoffs = {f["group"].iloc[0]: f.attrs["cutoff"] for f in frames}
     if len(frames) == 1:
         return frames[0], cutoffs

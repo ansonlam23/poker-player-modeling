@@ -115,6 +115,10 @@ class CloneBot:
         self.mask = self.ranges.everything()
 
     def act(self, spot):
+        return action_for(spot, self.choose(spot))
+
+    def choose(self, spot):
+        """"f", "cc" or a bet size class."""
         p = self.model.predict([spot.features()], [self.profile])[0]
         u = self.strength.percentile(spot.hole, spot.board, self.rng)
         v = self.ranges.position(spot.street, u, self.mask)
@@ -122,7 +126,7 @@ class CloneBot:
         regions = action_regions(p, spot.facing(), spot.can_raise, self.bluff)
         choice = region_of(regions, v)
         self.mask = self.ranges.narrow(spot.street, self.mask, regions[choice])
-        return action_for(spot, choice)
+        return choice
 
 
 # percentile a hand needs to open-raise, by seat at a 6-max table (0 is the small blind)

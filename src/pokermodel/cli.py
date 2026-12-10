@@ -85,6 +85,21 @@ def cmd_sim(args):
         print(f"{pair:42s} {e['bb_per_100']:+7.2f} bb/100  [{e['low']:+.2f}, {e['high']:+.2f}]  {verdict}")
 
 
+def cmd_exp3(args):
+    from pokermodel import exp3
+
+    if args.fit or not exp3.BUNDLE.exists():
+        exp3.build_bundle(exp3.headsup_groups(), max_train=args.max_train)
+    if args.fit_only:
+        return
+    out = exp3.run(args.name, matches=args.matches, deals=args.deals, seed=args.seed, workers=args.workers, batch=args.batch, opponents=args.opponents)
+    for opponent, e in out["opponents"].items():
+        line = f"{opponent:10s} gto {e['winrates']['gto']['bb_per_100']:+7.1f}"
+        for hero, d in e["versus_gto"].items():
+            line += f" | {hero} {d['bb_per_100']:+6.1f} [{d['low']:+.1f}, {d['high']:+.1f}]"
+        print(line)
+
+
 def build_parser():
     parser = argparse.ArgumentParser(prog="pokermodel")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -105,6 +120,19 @@ def build_parser():
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--workers", type=int, default=None)
     p.set_defaults(func=cmd_sim)
+
+    p = sub.add_parser("exp3", help="Experiment 3: heads-up GTO vs GTO plus reads")
+    p.add_argument("--name", default="hu100")
+    p.add_argument("--fit", action="store_true", help="refit the heads-up clone model and pick clones")
+    p.add_argument("--fit-only", action="store_true")
+    p.add_argument("--max-train", type=int, default=1_000_000)
+    p.add_argument("--matches", type=int, default=4, help="matches per opponent and hero")
+    p.add_argument("--deals", type=int, default=2500, help="deals per match (each is played twice)")
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--workers", type=int, default=None)
+    p.add_argument("--batch", type=int, default=None, help="blueprint checkpoint (default: the latest)")
+    p.add_argument("--opponents", nargs="*", default=None)
+    p.set_defaults(func=cmd_exp3)
 
     p = sub.add_parser("ids", help="are the anonymized player IDs consistent?")
     p.set_defaults(func=cmd_ids)

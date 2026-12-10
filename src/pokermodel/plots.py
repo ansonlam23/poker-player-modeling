@@ -151,3 +151,78 @@ def winrates(result, path):
     fig.tight_layout(w_pad=3)
     fig.savefig(path, facecolor="white")
     plt.close(fig)
+
+
+HERO_LABELS = {
+    "gto": "GTO (blueprint)",
+    "reads_population": "GTO + population read",
+    "reads_player": "GTO + read of this player",
+}
+
+
+def interval_rows(ax, rows, color, offset, label):
+    """One dot with a 95% CI line per row; rows are (y, entry)."""
+    for k, (y, e) in enumerate(rows):
+        ax.plot([e["low"], e["high"]], [y + offset, y + offset], color=color, linewidth=2)
+        point_label = None
+        if k == 0:
+            point_label = label
+        ax.plot([e["bb_per_100"]], [y + offset], marker="o", markersize=6, color=color, markeredgecolor="white", markeredgewidth=1.2, label=point_label)
+
+
+def exp3_versus_gto(result, path):
+    """Left: the blueprint's own win rate per opponent. Right: each reads hero minus the blueprint, same deals."""
+    names = list(result["opponents"])
+    fig, axes = plt.subplots(1, 2, figsize=(12, 0.42 * len(names) + 1.8), dpi=150, sharey=True)
+    panels = [
+        (axes[0], [("gto", "winrates")], "GTO win rate (bb/100)"),
+        (axes[1], [("reads_population", "versus_gto"), ("reads_player", "versus_gto")], "Reads minus GTO, same deals (bb/100)"),
+    ]
+    for ax, series, title in panels:
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        ax.tick_params(colors=MUTED, labelcolor=TEXT, labelsize=9)
+        ax.grid(axis="x", color=GRID, linewidth=0.8)
+        ax.set_axisbelow(True)
+        offsets = [0.0]
+        if len(series) == 2:
+            offsets = [-0.16, 0.16]
+        for k, (hero, key) in enumerate(series):
+            rows = [(i, result["opponents"][n][key][hero]) for i, n in enumerate(names)]
+            interval_rows(ax, rows, SERIES[k + len(series) - 1], offsets[k], HERO_LABELS[hero])
+        ax.axvline(0, color=MUTED, linewidth=1)
+        ax.set_title(title, loc="left", color=TEXT, fontsize=11)
+        if len(series) == 2:
+            ax.legend(frameon=False, fontsize=8, labelcolor=TEXT, loc="lower right")
+    axes[0].set_yticks(range(len(names)))
+    axes[0].set_yticklabels(names)
+    axes[0].set_ylim(-0.6, len(names) - 0.4)
+    axes[0].invert_yaxis()
+    fig.tight_layout(w_pad=2)
+    fig.savefig(path, facecolor="white")
+    plt.close(fig)
+
+
+def exp3_curve(result, path):
+    """Reads minus GTO by how far into the match we are, cartoons and clones side by side."""
+    families = [f for f in ("cartoons", "clones") if f in result["curves"]]
+    fig, axes = plt.subplots(1, len(families), figsize=(6 * len(families), 4.2), dpi=150, squeeze=False)
+    for ax, family in zip(axes[0], families):
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        ax.tick_params(colors=MUTED, labelcolor=TEXT, labelsize=9)
+        ax.grid(axis="y", color=GRID, linewidth=0.8)
+        ax.set_axisbelow(True)
+        for k, hero in enumerate(("reads_population", "reads_player")):
+            rows = result["curves"][family][hero]
+            xs = [(r["hands_from"] + r["hands_to"]) / 2 for r in rows]
+            ax.fill_between(xs, [r["low"] for r in rows], [r["high"] for r in rows], color=SERIES[k + 1], alpha=0.12, linewidth=0)
+            ax.plot(xs, [r["bb_per_100"] for r in rows], color=SERIES[k + 1], linewidth=2, marker="o", markersize=5, markeredgecolor="white", markeredgewidth=1, label=HERO_LABELS[hero])
+        ax.axhline(0, color=MUTED, linewidth=1)
+        ax.set_title(f"vs {family}", loc="left", color=TEXT, fontsize=11)
+        ax.set_xlabel("hands into the match", color=TEXT, fontsize=10)
+        ax.set_ylabel("reads minus GTO (bb/100)", color=TEXT, fontsize=10)
+        ax.legend(frameon=False, fontsize=8, labelcolor=TEXT)
+    fig.tight_layout(w_pad=3)
+    fig.savefig(path, facecolor="white")
+    plt.close(fig)

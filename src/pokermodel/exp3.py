@@ -354,7 +354,7 @@ def fidelity(done, bundle):
     return summary, table
 
 
-def run(name, matches=4, deals=2500, seed=0, workers=None, batch=None, opponents=None):
+def run(name, matches=4, deals=2500, seed=0, workers=None, batch=None, opponents=None, lbr_matches=8, lbr_deals=1000):
     began = time.time()
     if workers is None:
         workers = max(1, (os.cpu_count() or 2) - 1)
@@ -377,6 +377,9 @@ def run(name, matches=4, deals=2500, seed=0, workers=None, batch=None, opponents
                 print(f"[exp3 {name}] {len(done)}/{len(tasks)} matches, {time.time() - began:.0f}s", flush=True)
 
     out = summarize(done, opponents)
+    lbr = exploitability(matches=lbr_matches, deals=lbr_deals, workers=workers)
+    out["exploitability"] = {str(b): e for b, e in lbr.items()}
+    print(f"[exp3 {name}] local best response done, {time.time() - began:.0f}s", flush=True)
     fit, table = fidelity(done, bundle)
     out.update(
         {
@@ -401,6 +404,7 @@ def run(name, matches=4, deals=2500, seed=0, workers=None, batch=None, opponents
     )
     plots.exp3_versus_gto(out, exp1.RESULTS / "figures" / f"exp3_{name}.png")
     plots.exp3_curve(out, exp1.RESULTS / "figures" / f"exp3_{name}_curve.png")
+    plots.exp3_exploitability(out, exp1.RESULTS / "figures" / f"exp3_{name}_lbr.png")
     return out
 
 

@@ -226,3 +226,17 @@ def exp3_curve(result, path):
     fig.tight_layout(w_pad=3)
     fig.savefig(path, facecolor="white")
     plt.close(fig)
+
+
+def exp3_exploitability(result, path):
+    """What local best response wins against each saved blueprint checkpoint."""
+    entries = result["exploitability"]
+    batches = sorted(entries, key=int)
+    fig, ax = new_axes(6.4, 3.8)
+    xs = [int(b) for b in batches]
+    ax.fill_between(xs, [entries[b]["low"] for b in batches], [entries[b]["high"] for b in batches], color=SERIES[0], alpha=0.12, linewidth=0)
+    ax.plot(xs, [entries[b]["bb_per_100"] for b in batches], color=SERIES[0], linewidth=2, marker="o", markersize=5, markeredgecolor="white", markeredgewidth=1)
+    for b in batches:
+        ax.annotate(f"{entries[b]['bb_per_100']:+.0f}", (int(b), entries[b]["bb_per_100"]), xytext=(0, 8), textcoords="offset points", ha="center", fontsize=8, color=TEXT)
+    ax.axhline(0, color=MUTED, linewidth=1)
+    finish(fig, ax, "Local best response vs the blueprint", "training batches (49M iterations each)", "LBR win rate (bb/100, 95% CI)", path)

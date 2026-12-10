@@ -2,7 +2,7 @@
 MAIN = PS-2009-07-01_2009-07-23_25NLH
 REPLICATIONS = PTY-2009-07-01_2009-07-23_25NLH ONG-2009-07-01_2009-07-23_400NLH
 
-.PHONY: test data data-all exp1 replications ids sim notebook replay solver blueprint exp3
+.PHONY: test data data-all exp1 replications ids sim notebook replay solver blueprint exp3 showdowns
 
 test:
 	uv run pytest -q
@@ -44,6 +44,10 @@ blueprint: solver
 exp3:
 	uv run pokermodel exp3 --fit
 	uv run pokermodel exp3 --name hu100_safe --safe --seed 1 --lbr-matches 0
+
+# heads-up hands with shown cards, for learning ranges (needs data-all; iPoker is skipped, it never records them)
+showdowns:
+	uv run pokermodel showdowns
 
 notebook:
 	uv run jupyter nbconvert --to notebook --execute --inplace notebooks/experiment1.ipynb

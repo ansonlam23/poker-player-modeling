@@ -47,6 +47,12 @@ def cmd_exp1(args):
     exp1.run(groups, args.name, max_train=args.max_train, with_logreg=not args.skip_logreg)
 
 
+def cmd_showdowns(args):
+    from pokermodel import showdowns
+
+    showdowns.extract(workers=args.workers)
+
+
 def cmd_ids(args):
     from pokermodel import ids
 
@@ -145,6 +151,10 @@ def build_parser():
     p.add_argument("--safe", action="store_true", help="reads heroes only shift between actions the blueprint plays")
     p.add_argument("--lbr-matches", type=int, default=8, help="local best response matches per checkpoint (0 skips it)")
     p.set_defaults(func=cmd_exp3)
+
+    p = sub.add_parser("showdowns", help="heads-up hands with the cards players showed (writes under data/)")
+    p.add_argument("--workers", type=int, default=2)
+    p.set_defaults(func=cmd_showdowns)
 
     p = sub.add_parser("ids", help="are the anonymized player IDs consistent?")
     p.set_defaults(func=cmd_ids)

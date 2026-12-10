@@ -33,3 +33,7 @@ results/*_dev*
 results/*_smoke*
 results/figures/*_dev*
 results/figures/*_smoke*
+
+# external solver checkout and its build/output (see scripts/get_solver.sh)
+third_party/
+src/pokermodel/*.so

@@ -2,7 +2,7 @@
 MAIN = PS-2009-07-01_2009-07-23_25NLH
 REPLICATIONS = PTY-2009-07-01_2009-07-23_25NLH ONG-2009-07-01_2009-07-23_400NLH
 
-.PHONY: test data data-all exp1 replications ids sim notebook replay
+.PHONY: test data data-all exp1 replications ids sim notebook replay solver blueprint exp3
 
 test:
 	uv run pytest -q
@@ -31,6 +31,17 @@ ids:
 
 sim:
 	uv run pokermodel sim --build-pool
+
+# Experiment 3 (heads-up): fetch and build the solver, train the blueprint
+# (6 to 8 hours), then the matches. The clone model needs data-all.
+solver:
+	scripts/get_solver.sh
+
+blueprint: solver
+	scripts/build_blueprint.sh
+
+exp3:
+	uv run pokermodel exp3 --fit
 
 notebook:
 	uv run jupyter nbconvert --to notebook --execute --inplace notebooks/experiment1.ipynb

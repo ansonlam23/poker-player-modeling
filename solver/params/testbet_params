@@ -1,0 +1,8 @@
+BettingAbstractionName testbet
+Limit false
+StackSize 10000
+Asymmetric false
+MinBet 100
+AlwaysAllIn true
+MaxBets 3,1,1,1
+BetSizes 0.75;1.0;0.75|0.75|0.75|0.75

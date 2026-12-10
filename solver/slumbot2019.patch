@@ -1,0 +1,187 @@
+diff --git a/src/buckets.cpp b/src/buckets.cpp
+index a477425..caa9a51 100644
+--- a/src/buckets.cpp
++++ b/src/buckets.cpp
+@@ -1,8 +1,12 @@
++#include <algorithm>
++#include <functional>
+ #include <stdio.h>
+ #include <stdlib.h>
+ 
+ #include "board_tree.h"
+ #include "buckets.h"
++#include "cards.h"
++#include "hand_value_tree.h"
+ #include "card_abstraction.h"
+ #include "files.h"
+ #include "game.h"
+@@ -33,9 +37,24 @@ Buckets::Buckets(const CardAbstraction &ca, bool numb_only) {
+     num_buckets_[st] = reader.ReadIntOrDie();
+   }
+ 
++  for (int st = 0; st <= max_street; ++st) {
++    if (ca.Bucketing(st).rfind("otf", 0) == 0) {
++      if (st != max_street) {
++        fprintf(stderr, "On-the-fly buckets only work on the last street\n");
++        exit(-1);
++      }
++      otf_street_ = st;
++      sprintf(buf, "%s/otf_table.%s.%s", Files::StaticBase(), Game::GameName().c_str(),
++              ca.Bucketing(st).c_str());
++      Reader reader(buf);
++      otf_table_.reset(new int[65536]);
++      for (int i = 0; i < 65536; ++i) otf_table_[i] = reader.ReadIntOrDie();
++    }
++  }
++
+   if (! numb_only) {
+     for (int st = 0; st <= max_street; ++st) {
+-      if (none_[st]) continue;
++      if (none_[st] || st == otf_street_) continue;
+       int num_boards = BoardTree::NumBoards(st);
+       int num_hole_card_pairs = Game::NumHoleCardPairs(st);
+       // Need to use an unsigned int for this
+@@ -85,3 +104,62 @@ Buckets::~Buckets(void) {
+     delete [] int_buckets_;
+   }
+ }
++
++// The n-th card (counting from 0) that isn't on the board.
++static int NthOffBoardCard(int n, const Card *board, int num_board_cards) {
++  for (int c = 0; c < 52; ++c) {
++    bool on_board = false;
++    for (int i = 0; i < num_board_cards; ++i) {
++      if (board[i] == c) on_board = true;
++    }
++    if (on_board) continue;
++    if (n == 0) return c;
++    --n;
++  }
++  return -1;
++}
++
++// Same value as RiverHandStrength() in rollout.cpp with wmls: the number of
++// hands we beat minus the number that beat us, leaving out hands that share a
++// card with ours. Hand values for every pair on the board are cached per
++// thread, since the trainer asks for both players' buckets on the same board.
++int Buckets::OnTheFlyBucket(int st, unsigned int h) const {
++  static thread_local int cached_bd = -1;
++  static thread_local int values[52][52];
++  int num_hole_card_pairs = Game::NumHoleCardPairs(st);
++  int bd = h / num_hole_card_pairs;
++  int hcp = h % num_hole_card_pairs;
++  const Card *raw_board = BoardTree::Board(st, bd);
++  int num_board_cards = Game::NumBoardCards(st);
++  int board[5];
++  for (int i = 0; i < num_board_cards; ++i) board[i] = raw_board[i];
++  std::sort(board, board + num_board_cards, std::greater<int>());
++  if (bd != cached_bd) {
++    for (int hi = 1; hi < 52; ++hi) {
++      if (InCards(hi, board, num_board_cards)) continue;
++      for (int lo = 0; lo < hi; ++lo) {
++        if (InCards(lo, board, num_board_cards)) continue;
++        int hole[2] = {hi, lo};
++        values[hi][lo] = HandValueTree::Val(board, hole);
++      }
++    }
++    cached_bd = bd;
++  }
++  int hi_index = 1;
++  while (hi_index * (hi_index + 1) / 2 <= hcp) ++hi_index;
++  int lo_index = hcp - (hi_index - 1) * hi_index / 2;
++  int hi = NthOffBoardCard(hi_index, board, num_board_cards);
++  int lo = NthOffBoardCard(lo_index, board, num_board_cards);
++  int mine = values[hi][lo];
++  int wml = 0;
++  for (int a = 1; a < 52; ++a) {
++    if (a == hi || a == lo || InCards(a, board, num_board_cards)) continue;
++    for (int b = 0; b < a; ++b) {
++      if (b == hi || b == lo || InCards(b, board, num_board_cards)) continue;
++      int theirs = values[a][b];
++      if (mine > theirs) ++wml;
++      else if (mine < theirs) --wml;
++    }
++  }
++  return otf_table_[wml + 32768];
++}
+diff --git a/src/buckets.h b/src/buckets.h
+index 3cb7260..c1a6415 100644
+--- a/src/buckets.h
++++ b/src/buckets.h
+@@ -13,6 +13,7 @@ public:
+   bool None(int st) const {return none_[st];}
+   // Use an unsigned int for hands.  For full holdem, the number of hands exceeds kMaxInt.
+   int Bucket(int st, unsigned int h) const {
++    if (st == otf_street_) return OnTheFlyBucket(st, h);
+     if (short_buckets_[st]) {
+       return (int)short_buckets_[st][h];
+     } else {
+@@ -22,6 +23,11 @@ public:
+   const int *NumBuckets(void) const {return num_buckets_.get();}
+   int NumBuckets(int st) const {return num_buckets_[st];}
+ private:
++  int OnTheFlyBucket(int st, unsigned int h) const;
++  // A river bucketing named "otf..." is computed on the fly from hand strength
++  // (wins minus losses against every other hand) instead of being held in RAM.
++  int otf_street_ = -1;
++  std::unique_ptr<int []> otf_table_;
+   std::unique_ptr<bool []> none_;
+   // Should make these unique pointers, no?
+   unsigned short **short_buckets_;
+diff --git a/src/ecfr.cpp b/src/ecfr.cpp
+index a5f1ded..7a5ad9d 100644
+--- a/src/ecfr.cpp
++++ b/src/ecfr.cpp
+@@ -198,6 +198,10 @@ double ECFRThread::Process(ECFRNode *node) {
+       return val;
+     }
+   }
++  if (node->NumSuccs() == 1) {
++    // e.g. both players all-in: nothing to decide and no values stored
++    return Process(node->IthSucc(0));
++  }
+   int pa = node->PlayerActing();
+   if (pa == p_) {
+     // Our choice
+@@ -306,6 +310,7 @@ void ECFR::ReadRegrets(ECFRNode *node, unique_ptr<Reader> *readers) {
+   int num_buckets = buckets_.NumBuckets(st);
+   double *regrets = node->Regrets();
+   int num_values = num_buckets * num_succs;
++  if (num_succs == 1) num_values = 0;
+   for (int i = 0; i < num_values; ++i) {
+     regrets[i] = reader->ReadDoubleOrDie();
+   }
+@@ -325,6 +330,7 @@ void ECFR::ReadSumprobs(ECFRNode *node, unique_ptr<Reader> *readers) {
+   int num_buckets = buckets_.NumBuckets(st);
+   int *sumprobs = node->Sumprobs();
+   int num_values = num_buckets * num_succs;
++  if (num_succs == 1) num_values = 0;
+   for (int i = 0; i < num_values; ++i) {
+     sumprobs[i] = reader->ReadIntOrDie();
+   }
+@@ -376,6 +382,7 @@ void ECFR::WriteRegrets(ECFRNode *node, unique_ptr<Writer> *writers) {
+   int num_buckets = buckets_.NumBuckets(st);
+   double *regrets = node->Regrets();
+   int num_values = num_buckets * num_succs;
++  if (num_succs == 1) num_values = 0;
+   for (int i = 0; i < num_values; ++i) {
+     writer->WriteDouble(regrets[i]);
+   }
+@@ -395,6 +402,7 @@ void ECFR::WriteSumprobs(ECFRNode *node, unique_ptr<Writer> *writers) {
+   int num_buckets = buckets_.NumBuckets(st);
+   int *sumprobs = node->Sumprobs();
+   int num_values = num_buckets * num_succs;
++  if (num_succs == 1) num_values = 0;
+   for (int i = 0; i < num_values; ++i) {
+     writer->WriteInt(sumprobs[i]);
+   }
+@@ -459,7 +467,8 @@ void ECFR::RunBatch(int batch_index, int batch_size) {
+     drand48_r(&rand_buf_, &r);
+     int seed = r * 100000.0;
+ #endif
+-    int seed = 0;
++    // every thread and every batch needs its own random stream
++    int seed = batch_index * num_cfr_threads_ + t + 1;
+     cfr_threads_[t].reset(new ECFRThread(cfr_config_, buckets_, root_.get(), seed, batch_size,
+ 					  board_table_.get(), num_raw_boards_, &total_its_, t,
+ 					  num_cfr_threads_));

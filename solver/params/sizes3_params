@@ -1,0 +1,12 @@
+# Preflop: open to 2bb or 3bb, 3-bet to 3x, 4-bet, then all-in only.
+# After the flop: bet 1/3, 3/4 or 1.25 pot, raise 3/4 pot, then all-in only.
+# All-in is always allowed. A size is the raise over the current bet as a
+# share of the pot after calling, the same way walk.py sizes bets.
+BettingAbstractionName sizes3
+Limit false
+StackSize 10000
+Asymmetric false
+MinBet 100
+AlwaysAllIn true
+MaxBets 4,3,3,3
+BetSizes 0.5,1.0;1.0;0.75;9|0.33,0.75,1.25;0.75;9|0.33,0.75,1.25;0.75;9|0.33,0.75,1.25;0.75;9

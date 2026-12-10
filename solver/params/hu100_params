@@ -1,0 +1,13 @@
+# Heads-up no-limit hold'em, 50/100 blinds, 100bb (10,000 chip) stacks.
+# Player 1 is the button: first to act preflop, last after the flop.
+GameName hu100
+MaxStreet 3
+NumRanks 13
+NumSuits 4
+NumHoleCards 2
+NumFlopCards 3
+Ante 0
+SmallBlind 50
+BigBlind 100
+FirstToAct 1,0,0,0
+NumPlayers 2

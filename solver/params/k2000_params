@@ -1,0 +1,4 @@
+# preflop: the 169 hand classes; flop and turn: k-means on strength quantiles;
+# river: one bucket per distinct strength (1,950)
+CardAbstractionName k2000
+Bucketings null,k2000,k2000,uhs

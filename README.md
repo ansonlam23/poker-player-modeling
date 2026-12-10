@@ -10,6 +10,8 @@ its opponent?
 
 **Heads-up (Experiment 3):** a GTO bot trained here (a heads-up 100bb blueprint, 1.1B iterations of MCCFR) plays bots with one leak each and clones of 12 real heads-up regulars, 20,000 hands per matchup. Adding a read of the opponent wins **+27 bb/100** against the leaky bots and costs nothing measurable against a GTO opponent. Against the clones it doesn't help: the version that leaves the blueprint lost **38 bb/100** to plain GTO, and the version that only reweights the blueprint's own moves tied it (+0.2, CI -5.0 to +5.4). Plain GTO beat every clone by 29 to 54 bb/100 by itself.
 
+**Heads-up with ranges (Experiment 4):** a range model learned from 1.97M heads-up hands, including the cards people showed, lets the hero put an opponent on a range the way a player would. Against the same 12 clones, the range read of this player beats plain GTO by **+29 bb/100** (CI +21 to +37), and by +27 when it only reweights the blueprint's own moves. But it's a model of how people pick their hands, and against bots that pick them like the blueprint it's badly wrong: against a GTO opponent it loses **145 bb/100** to plain GTO (50 when it stays within the blueprint's moves).
+
 More detail: [FINDINGS.md](FINDINGS.md) (results), [DECISIONS.md](DECISIONS.md) (every judgment call, one line each), [PROGRESS.md](PROGRESS.md) (build log and next steps), [notebooks/experiment1.ipynb](notebooks/experiment1.ipynb) (the analysis).
 
 ## Data
@@ -118,6 +120,25 @@ On a small set of private PokerNow home games (747 hands, not in the repo), the 
 
 Against the cartoons the per-player read is ahead after about 500 hands and stays ahead (+68 against the maniac). Against the clones it lost, mostly by making moves the blueprint never makes with that hand (3-betting K3o, say) on small differences in the read that a one-step look-ahead can't price. The follow-up, decided after seeing that and run on fresh deals, allows only moves the blueprint itself plays with the hand. That stops the losses, and the edge against the cartoons goes with it. The read model here (one weight per situation and action class) is the weak link: real players' deviations from GTO aren't a uniform tilt of it. Details, the exploitability check and caveats: [FINDINGS.md](FINDINGS.md#5-heads-up-does-gto-plus-reads-beat-gto).
 
+### Heads-up with ranges learned from showdowns
+
+Experiment 3's read couldn't say *which* hands a player bets more with. Experiment 4 learns that. **The range model** is a logistic regression per situation over every one of the 1,326 hands, on the public state and features of the hand (made-hand rank, draws, starting-hand strength). It's fit with EM on HandHQ heads-up hands, with the cards people showed, so the 87% of hands that never reach showdown count too. Tested on players it never saw, it's roughly calibrated: the hand a player shows lands in each tenth of the predicted range 8 to 12% of the time (10% would be perfect), and the range gives it 1.65 times the chance of a uniform guess.
+
+![range calibration](results/figures/range_calibration.png)
+
+**Heroes:** GTO; GTO plus the population range read; GTO plus a range read of this player, which shifts the model per situation and hand strength from every hand the opponent plays, using their cards when shown; and the same within the blueprint's support. The range is narrowed at each of the opponent's actions, and the look-ahead takes their replies from the model. **Opponents:** Experiment 3's cartoons and clones, plus *range clones*: the same 12 players, with hands picked by a range model fit on the other half of the players. 20,000 duplicate hands per matchup again.
+
+![range read minus GTO per opponent](results/figures/exp4_hu100.png)
+
+| range read minus GTO, same deals (bb/100, 95% CI) | population range read | range read of this player | same, within the blueprint's support |
+|---|---|---|---|
+| vs a GTO opponent (safety check) | -183.2 [-214.4, -151.9] | -144.8 [-169.6, -119.9] | -49.9 [-68.6, -31.2] |
+| vs the 4 leaky cartoons, pooled | -179.5 [-195.0, -163.9] | -125.5 [-138.1, -112.9] | -36.6 [-45.9, -27.3] |
+| vs the 12 clones, pooled | -18.2 [-27.0, -9.5] | **+28.7 [+20.8, +36.6]** | **+27.1 [+22.0, +32.2]** |
+| vs the 12 range clones, pooled | +73.6 [+65.6, +81.7] | +78.1 [+70.2, +86.0] | +42.9 [+37.8, +48.0] |
+
+The per-player range read is the first read here to beat GTO against the clones, and within the support it's ahead against all 12. Against bots that pick hands like the blueprint it loses heavily: it raises and bets far more often than the blueprint, expecting the answers the HandHQ population gives, and the blueprint doesn't give them. The clones are a friendly test, since they pick hands in strength order, roughly the shape the model learned, and the range clones use the model's own form. So these gains are a best case, and the hero isn't safe against an opponent who doesn't play like the people it learned from. Details: [FINDINGS.md](FINDINGS.md#6-heads-up-reading-ranges-learned-from-showdowns).
+
 ## Reproduce
 
 Needs [uv](https://docs.astral.sh/uv/). Python 3.12 and every package version are pinned in `uv.lock`.
@@ -149,6 +170,15 @@ make exp3        # fit the clone model (needs make data-all), local best respons
 
 Training keeps checkpoints 1, 5, 11 and 23 under `data/solver/` and can be resumed with `scripts/train_blueprint.sh FIRST LAST`. Results land in `results/exp3_hu100.json` and `results/exp3_hu100_safe.json`.
 
+Experiment 4 needs the blueprint, `make data-all` and the Experiment 3 clone model:
+
+```
+make ranges      # heads-up hands with shown cards (a few minutes), a range model per half of the players (about 25 minutes each), then the check
+make exp4        # 4 heroes x 29 opponents x 20,000 hands (about 4 hours on 7 cores)
+```
+
+Results land in `results/range_check.json` and `results/exp4_hu100.json`.
+
 ## PokerNow: replay, and what a live test would take
 
 Drop PokerNow CSV logs into `data/pokernow/` and add `data/pokernow/players.json` (`{"hero": "<your name>", "aliases": {}}`). Then:
@@ -166,12 +196,13 @@ There is deliberately **no auto-play**. A live test would need:
 ## Limitations
 
 - **One site-month of data, from 2009.** 2009 online 25NL isn't today's game. Replications on other sites and stakes help, but it's all the same era.
-- **The models never see cards.** That's correct for predicting from the table's point of view, but it means postflop predictions are mostly about the situation, not the hand.
+- **The prediction models never see cards.** That's correct for predicting from the table's point of view, but it means postflop predictions are mostly about the situation, not the hand. Only Experiment 4's range model uses cards, from heads-up showdowns.
 - **Coarse sizing.** Bets are three size buckets, not exact amounts.
 - **The hand-end rule is an approximation.** Hands only have start times. It's conservative (a hand waits for the next one at its table), but a long hand at a table nobody returns to can wait up to 10 minutes longer than it needed to.
 - **The simulation is a sandbox.** Clones act in strength order within their range, and the hero's range reading assumes exactly that, so it's a best case for range reading. Clones don't adapt, so nobody counter-exploits the exploiter. Equities use a random-hand model. See the caveats in the simulation section.
 - **No sequence model.** Running stats plus gradient boosting are already strong here. An embedding or sequence model of each player (ideas in PROGRESS.md) is the natural next step.
 - **Experiment 3's GTO is approximate and its reads are simple.** The blueprint loses about 100 bb/100 to local best response. The reads see only action frequencies (no showdown cards) and look one action ahead. Clones are models of real players and don't adapt, and every bet is a size the tree has, so nothing tests how the blueprint handles off-tree bets.
+- **Experiment 4's range read is only tested against models.** Its gains come against clones that pick hands in a way close to what the range model assumes, and it loses heavily to bots that don't. Its calibration on real showdowns is the only evidence about real players, and it's decent, not perfect. The range model also has one shape per situation for everyone, shifted per player by two numbers per situation and action class.
 
 ## Related work
 
@@ -206,6 +237,9 @@ src/pokermodel/
   headsup.py    heads-up matches on the solver's tree     reads.py  tilted-blueprint reads, reads bot, LBR
   equity.py, fasteval.c  equity against all 1,326 hands (C, with a numpy fallback)
   exp3.py       Experiment 3
+  showdowns.py  heads-up hands with shown cards     handfeatures.py  made-hand rank and draws for all 1,326 hands
+  rangemodel.py the range model and its EM fit      rangefit.py  fit each half, and the check on unseen players
+  rangereads.py range reads bot, per-player range read, range clones     exp4.py  Experiment 4
 solver/         slumbot2019 patch, parameter files, two small C++ checkers used by the tests
 scripts/        solver setup, blueprint build and training, git hooks, privacy check
 tests/          pytest (fast by default; -m slow for real data)

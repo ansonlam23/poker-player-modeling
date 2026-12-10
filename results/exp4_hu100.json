@@ -1,0 +1,2810 @@
+{
+ "opponents": {
+  "gto": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 8.741278282828281,
+     "low": -4.451000578246598,
+     "high": 21.93355714390316,
+     "significant": false
+    },
+    "range_population": {
+     "bb_per_100": -174.41489444444446,
+     "low": -202.66244530653947,
+     "high": -146.16734358234945,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": -136.0100702020202,
+     "low": -157.33061016750605,
+     "high": -114.68953023653432,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": -41.191397979797976,
+     "low": -55.927946146893945,
+     "high": -26.454849812702008,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": -183.15617272727272,
+     "low": -214.40685973530023,
+     "high": -151.9054857192452,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": -144.75134848484848,
+     "low": -169.61150718525013,
+     "high": -119.89118978444684,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": -49.93267626262626,
+     "low": -68.64924323015623,
+     "high": -31.216109295096295,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.6993414901833259,
+    "range_player": 0.5704596834966089,
+    "range_player_safe": 0.4167947914887155
+   },
+   "family": "cartoons",
+   "range_player_minus_range_population": {
+    "bb_per_100": 38.40482424242424,
+    "low": 12.022481948930853,
+    "high": 64.78716653591763,
+    "significant": true
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": 94.81867222222222,
+    "low": 71.87151773664124,
+    "high": 117.7658267078032,
+    "significant": true
+   },
+   "hands": 20000
+  },
+  "station": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 10.803074242424241,
+     "low": -3.4251985945936063,
+     "high": 25.03134707944209,
+     "significant": false
+    },
+    "range_population": {
+     "bb_per_100": -238.95851262626266,
+     "low": -268.7136989919024,
+     "high": -209.20332626062293,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": -134.75322222222223,
+     "low": -156.76499606772205,
+     "high": -112.7414483767224,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": -34.33288787878788,
+     "low": -49.61956039680652,
+     "high": -19.04621536076924,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": -249.7615868686869,
+     "low": -283.09984581939085,
+     "high": -216.42332791798293,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": -145.55629646464644,
+     "low": -171.907491672569,
+     "high": -119.20510125672388,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": -45.13596212121212,
+     "low": -64.7027474225517,
+     "high": -25.56917681987254,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.6966824644549763,
+    "range_player": 0.5529190353310957,
+    "range_player_safe": 0.409111061848814
+   },
+   "family": "cartoons",
+   "range_player_minus_range_population": {
+    "bb_per_100": 104.20529040404041,
+    "low": 74.86743681445964,
+    "high": 133.5431439936212,
+    "significant": true
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": 100.42033434343435,
+    "low": 76.22146692394062,
+    "high": 124.61920176292807,
+    "significant": true
+   },
+   "hands": 20000
+  },
+  "nit": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 2.959235858585859,
+     "low": -9.143576674705425,
+     "high": 15.062048391877141,
+     "significant": false
+    },
+    "range_population": {
+     "bb_per_100": -129.38058030303029,
+     "low": -155.90465779052238,
+     "high": -102.8565028155382,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": -110.13214646464647,
+     "low": -130.99874245517736,
+     "high": -89.26555047411557,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": -29.453879292929294,
+     "low": -43.46488761945174,
+     "high": -15.442870966406849,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": -132.33981616161617,
+     "low": -161.08422004606763,
+     "high": -103.5954122771647,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": -113.09138232323234,
+     "low": -136.69681961053996,
+     "high": -89.48594503592471,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": -32.41311515151515,
+     "low": -49.17232583322692,
+     "high": -15.653904469803383,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7020535880804857,
+    "range_player": 0.5829425082881863,
+    "range_player_safe": 0.4232416959637293
+   },
+   "family": "cartoons",
+   "range_player_minus_range_population": {
+    "bb_per_100": 19.24843383838384,
+    "low": -4.664529950113451,
+    "high": 43.161397626881126,
+    "significant": false
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": 80.67826717171717,
+    "low": 58.958300480120116,
+    "high": 102.39823386331422,
+    "significant": true
+   },
+   "hands": 20000
+  },
+  "maniac": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 12.553653030303028,
+     "low": -2.4711735116422844,
+     "high": 27.57847957224834,
+     "significant": false
+    },
+    "range_population": {
+     "bb_per_100": -165.60061919191918,
+     "low": -195.33791364777366,
+     "high": -135.8633247360647,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": -146.94574343434343,
+     "low": -171.55880387196157,
+     "high": -122.33268299672527,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": -31.53949747474747,
+     "low": -48.35778290289725,
+     "high": -14.721212046597692,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": -178.15427222222223,
+     "low": -211.71108761904262,
+     "high": -144.59745682540185,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": -159.49939646464648,
+     "low": -188.47401789353555,
+     "high": -130.52477503575741,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": -44.0931505050505,
+     "low": -65.08617807072459,
+     "high": -23.10012293937642,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.6893903808843052,
+    "range_player": 0.5912788292990369,
+    "range_player_safe": 0.4308132920083173
+   },
+   "family": "cartoons",
+   "range_player_minus_range_population": {
+    "bb_per_100": 18.65487575757576,
+    "low": -8.55281801313097,
+    "high": 45.86256952828249,
+    "significant": false
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": 115.40624595959596,
+    "low": 89.02954921869606,
+    "high": 141.78294270049588,
+    "significant": true
+   },
+   "hands": 20000
+  },
+  "passive": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": -11.24199797979798,
+     "low": -23.32636545236945,
+     "high": 0.842369492773491,
+     "significant": false
+    },
+    "range_population": {
+     "bb_per_100": -168.85662222222226,
+     "low": -195.17895964800653,
+     "high": -142.534284796438,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": -94.93406616161616,
+     "low": -113.14096246967753,
+     "high": -76.72716985355478,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": -35.97515404040404,
+     "low": -49.582172826872636,
+     "high": -22.368135253935446,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": -157.61462424242427,
+     "low": -185.81805116034755,
+     "high": -129.411197324501,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": -83.69206818181817,
+     "low": -104.92299633886182,
+     "high": -62.46114002477452,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": -24.733156060606056,
+     "low": -41.746654614767095,
+     "high": -7.719657506445014,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7059696107124244,
+    "range_player": 0.5556365550898082,
+    "range_player_safe": 0.4048223817412111
+   },
+   "family": "cartoons",
+   "range_player_minus_range_population": {
+    "bb_per_100": 73.92255606060607,
+    "low": 48.56025105109972,
+    "high": 99.28486107011241,
+    "significant": true
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": 58.95891212121212,
+    "low": 39.68967289265265,
+    "high": 78.2281513497716,
+    "significant": true
+   },
+   "hands": 20000
+  },
+  "clone_01": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 40.46215505050506,
+     "low": 23.59922192669441,
+     "high": 57.32508817431571,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": -37.09058030303031,
+     "low": -67.95923174481247,
+     "high": -6.221928861248145,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 21.737055555555557,
+     "low": -5.302628502865829,
+     "high": 48.77673961397694,
+     "significant": false
+    },
+    "range_player_safe": {
+     "bb_per_100": 53.694448989898994,
+     "low": 35.58442038351287,
+     "high": 71.80447759628512,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": -77.55273535353535,
+     "low": -111.26457906916261,
+     "high": -43.84089163790811,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": -18.725099494949493,
+     "low": -48.85752024208395,
+     "high": 11.407321252184964,
+     "significant": false
+    },
+    "range_player_safe": {
+     "bb_per_100": 13.232293939393942,
+     "low": -5.726481416567909,
+     "high": 32.191069295355796,
+     "significant": false
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7505100472317711,
+    "range_player": 0.7049355050284215,
+    "range_player_safe": 0.4876151066557874
+   },
+   "family": "clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": 58.82763585858586,
+    "low": 34.026790505593844,
+    "high": 83.62848121157788,
+    "significant": true
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": 31.957393434343434,
+    "low": 4.2155340570518405,
+    "high": 59.69925281163503,
+    "significant": true
+   },
+   "hands": 20000
+  },
+  "clone_02": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 39.02446565656565,
+     "low": 24.989408700281555,
+     "high": 53.05952261284975,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": 66.05248787878787,
+     "low": 39.98675935828935,
+     "high": 92.1182163992864,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 88.70142171717173,
+     "low": 63.59175956294919,
+     "high": 113.81108387139426,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 68.86990757575757,
+     "low": 53.04128177457152,
+     "high": 84.6985333769436,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": 27.028022222222226,
+     "low": -1.7182747242878946,
+     "high": 55.77431916873235,
+     "significant": false
+    },
+    "range_player": {
+     "bb_per_100": 49.67695606060607,
+     "low": 22.17472221132274,
+     "high": 77.17918990988939,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 29.84544191919192,
+     "low": 12.784460980913924,
+     "high": 46.90642285746992,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7715841928381041,
+    "range_player": 0.8001543897152698,
+    "range_player_safe": 0.5109289617486339
+   },
+   "family": "clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": 22.648933838383837,
+    "low": 0.6441682235228505,
+    "high": 44.653699453244826,
+    "significant": true
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": -19.83151414141414,
+    "low": -45.32251844123295,
+    "high": 5.659490158404672,
+    "significant": false
+   },
+   "hands": 20000
+  },
+  "clone_03": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 48.86269797979798,
+     "low": 33.12374496862548,
+     "high": 64.60165099097047,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": 57.963289393939405,
+     "low": 31.21957735856494,
+     "high": 84.70700142931386,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 91.75044646464646,
+     "low": 66.86353529464711,
+     "high": 116.63735763464581,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 77.10907373737373,
+     "low": 59.46993397310283,
+     "high": 94.74821350164464,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": 9.100591414141414,
+     "low": -20.4429970560018,
+     "high": 38.644179884284625,
+     "significant": false
+    },
+    "range_player": {
+     "bb_per_100": 42.88774848484849,
+     "low": 15.300903990394538,
+     "high": 70.47459297930243,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 28.246375757575755,
+     "low": 9.819840164090415,
+     "high": 46.672911351061096,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7506181260124478,
+    "range_player": 0.7897341670865068,
+    "range_player_safe": 0.4957710188763793
+   },
+   "family": "clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": 33.78715707070707,
+    "low": 10.217693174232522,
+    "high": 57.35662096718161,
+    "significant": true
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": -14.641372727272724,
+    "low": -40.063527378264496,
+    "high": 10.780781923719047,
+    "significant": false
+   },
+   "hands": 20000
+  },
+  "clone_04": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 40.12052373737374,
+     "low": 27.160974888287065,
+     "high": 53.08007258646041,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": 82.582548989899,
+     "low": 60.02756381869296,
+     "high": 105.13753416110504,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 91.21242020202021,
+     "low": 69.65841344795014,
+     "high": 112.76642695609029,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 73.79456313131313,
+     "low": 59.29536895950174,
+     "high": 88.29375730312452,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": 42.46202525252525,
+     "low": 17.67009458027637,
+     "high": 67.25395592477413,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 51.09189646464646,
+     "low": 27.28626482601194,
+     "high": 74.89752810328098,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 33.674039393939395,
+     "low": 18.450848671261802,
+     "high": 48.89723011661699,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7830559966857695,
+    "range_player": 0.8304152435736114,
+    "range_player_safe": 0.5465095708169692
+   },
+   "family": "clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": 8.629871212121211,
+    "low": -11.65609132910114,
+    "high": 28.915833753343563,
+    "significant": false
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": -17.417857070707072,
+    "low": -39.31687461563429,
+    "high": 4.48116047422015,
+    "significant": false
+   },
+   "hands": 20000
+  },
+  "clone_05": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 52.43755202020202,
+     "low": 37.92476470214802,
+     "high": 66.95033933825601,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": 43.942891414141414,
+     "low": 18.288124560569685,
+     "high": 69.59765826771314,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 79.3861398989899,
+     "low": 55.61326581903397,
+     "high": 103.15901397894582,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 77.82879494949495,
+     "low": 61.79156795304028,
+     "high": 93.86602194594963,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": -8.494660606060608,
+     "low": -36.5009234769793,
+     "high": 19.511602264858084,
+     "significant": false
+    },
+    "range_player": {
+     "bb_per_100": 26.94858787878788,
+     "low": 0.8241732174575773,
+     "high": 53.07300254011818,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 25.39124292929293,
+     "low": 8.827332692162368,
+     "high": 41.955153166423486,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7623425263874702,
+    "range_player": 0.7942340846689228,
+    "range_player_safe": 0.521690281505524
+   },
+   "family": "clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": 35.44324848484849,
+    "low": 14.234772761535105,
+    "high": 56.65172420816187,
+    "significant": true
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": -1.5573449494949476,
+    "low": -25.22175556162562,
+    "high": 22.107065662635726,
+    "significant": false
+   },
+   "hands": 20000
+  },
+  "clone_06": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 50.74699898989899,
+     "low": 33.94789782974334,
+     "high": 67.54610015005464,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": 5.964810606060605,
+     "low": -23.802118071600425,
+     "high": 35.73173928372164,
+     "significant": false
+    },
+    "range_player": {
+     "bb_per_100": 147.82582070707068,
+     "low": 124.07207762996418,
+     "high": 171.57956378417717,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 86.94656616161618,
+     "low": 68.7707766002735,
+     "high": 105.12235572295884,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": -44.78218838383838,
+     "low": -77.60834014501303,
+     "high": -11.956036622663731,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 97.0788217171717,
+     "low": 69.30173113782499,
+     "high": 124.85591229651843,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 36.19956717171717,
+     "low": 15.905074557403392,
+     "high": 56.494059786030945,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.6666961866132946,
+    "range_player": 0.5576337138871554,
+    "range_player_safe": 0.41491572385130454
+   },
+   "family": "clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": 141.8610101010101,
+    "low": 111.05347938846054,
+    "high": 172.66854081355964,
+    "significant": true
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": -60.87925454545454,
+    "low": -86.47730032040462,
+    "high": -35.28120877050447,
+    "significant": true
+   },
+   "hands": 20000
+  },
+  "clone_07": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 41.86345101010101,
+     "low": 25.43487244491831,
+     "high": 58.292029575283706,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": -46.21859747474748,
+     "low": -77.7923553022941,
+     "high": -14.644839647200868,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 53.566554545454544,
+     "low": 30.933672010142896,
+     "high": 76.19943708076619,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 63.297167676767685,
+     "low": 46.13897840200265,
+     "high": 80.45535695153272,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": -88.0820484848485,
+     "low": -122.34381307906568,
+     "high": -53.82028389063132,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 11.703103535353533,
+     "low": -14.168788776388956,
+     "high": 37.57499584709602,
+     "significant": false
+    },
+    "range_player_safe": {
+     "bb_per_100": 21.43371666666667,
+     "low": 2.788592911094085,
+     "high": 40.07884042223925,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7381705189707807,
+    "range_player": 0.6318104221521368,
+    "range_player_safe": 0.47149912841371294
+   },
+   "family": "clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": 99.78515202020203,
+    "low": 71.40093851480638,
+    "high": 128.16936552559767,
+    "significant": true
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": 9.730613131313131,
+    "low": -13.647941646324096,
+    "high": 33.109167908950354,
+    "significant": false
+   },
+   "hands": 20000
+  },
+  "clone_08": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 29.01153434343434,
+     "low": 13.77048584962328,
+     "high": 44.252582837245406,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": -1.8689090909090933,
+     "low": -31.125261072934762,
+     "high": 27.387442891116578,
+     "significant": false
+    },
+    "range_player": {
+     "bb_per_100": 33.34718888888889,
+     "low": 6.850459334824542,
+     "high": 59.84391844295323,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 55.01592525252525,
+     "low": 38.14235193490868,
+     "high": 71.88949857014182,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": -30.880443434343434,
+     "low": -62.46518225413817,
+     "high": 0.7042953854512994,
+     "significant": false
+    },
+    "range_player": {
+     "bb_per_100": 4.335654545454547,
+     "low": -24.6321647968129,
+     "high": 33.30347388772199,
+     "significant": false
+    },
+    "range_player_safe": {
+     "bb_per_100": 26.00439090909091,
+     "low": 8.165964553503699,
+     "high": 43.84281726467812,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7575209228681293,
+    "range_player": 0.7620159453302962,
+    "range_player_safe": 0.5009891050813429
+   },
+   "family": "clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": 35.21609797979798,
+    "low": 11.352179017192157,
+    "high": 59.0800169424038,
+    "significant": true
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": 21.668736363636366,
+    "low": -5.135309240427716,
+    "high": 48.47278196770045,
+    "significant": false
+   },
+   "hands": 20000
+  },
+  "clone_09": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 29.41425555555555,
+     "low": 15.154999647911538,
+     "high": 43.67351146319956,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": -18.464368181818184,
+     "low": -45.228087329528776,
+     "high": 8.299350965892412,
+     "significant": false
+    },
+    "range_player": {
+     "bb_per_100": 46.50025202020202,
+     "low": 22.597505941826856,
+     "high": 70.40299809857719,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 52.33191414141414,
+     "low": 36.658450882880466,
+     "high": 68.0053773999478,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": -47.878623737373736,
+     "low": -76.35950945667342,
+     "high": -19.39773801807405,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 17.085996464646463,
+     "low": -8.341962871761279,
+     "high": 42.51395580105421,
+     "significant": false
+    },
+    "range_player_safe": {
+     "bb_per_100": 22.917658585858586,
+     "low": 7.294654456421814,
+     "high": 38.540662715295355,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7702099951163927,
+    "range_player": 0.7650042265426881,
+    "range_player_safe": 0.5270134228187919
+   },
+   "family": "clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": 64.9646202020202,
+    "low": 43.76704467961703,
+    "high": 86.16219572442337,
+    "significant": true
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": 5.831662121212122,
+    "low": -17.23220414438222,
+    "high": 28.895528386806465,
+    "significant": false
+   },
+   "hands": 20000
+  },
+  "clone_10": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 45.708543434343426,
+     "low": 30.23434913148393,
+     "high": 61.18273773720292,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": 67.78400808080808,
+     "low": 40.12337219115538,
+     "high": 95.44464397046077,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 83.51781565656566,
+     "low": 57.82143181588941,
+     "high": 109.2141994972419,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 78.23444595959596,
+     "low": 61.402934476233945,
+     "high": 95.06595744295797,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": 22.07546464646464,
+     "low": -8.407231538711077,
+     "high": 52.55816083164035,
+     "significant": false
+    },
+    "range_player": {
+     "bb_per_100": 37.809272222222226,
+     "low": 9.470179200380244,
+     "high": 66.14836524406421,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 32.525902525252526,
+     "low": 14.302964160556403,
+     "high": 50.74884088994865,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7576613238103148,
+    "range_player": 0.7830878186968838,
+    "range_player_safe": 0.4975578079561817
+   },
+   "family": "clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": 15.73380757575758,
+    "low": -7.39313806526966,
+    "high": 38.86075321678482,
+    "significant": false
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": -5.283369696969692,
+    "low": -31.170826909547927,
+    "high": 20.60408751560854,
+    "significant": false
+   },
+   "hands": 20000
+  },
+  "clone_11": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 37.9264090909091,
+     "low": 23.213614774222393,
+     "high": 52.6392034075958,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": 14.1924,
+     "low": -12.93336830158577,
+     "high": 41.31816830158577,
+     "significant": false
+    },
+    "range_player": {
+     "bb_per_100": 33.79905606060606,
+     "low": 8.477805449075234,
+     "high": 59.12030667213689,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 65.06382323232323,
+     "low": 49.219066689735314,
+     "high": 80.90857977491115,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": -23.73400909090909,
+     "low": -53.02284592312475,
+     "high": 5.554827741306571,
+     "significant": false
+    },
+    "range_player": {
+     "bb_per_100": -4.1273530303030315,
+     "low": -32.21399541676938,
+     "high": 23.959289356163318,
+     "significant": false
+    },
+    "range_player_safe": {
+     "bb_per_100": 27.13741414141414,
+     "low": 10.388241474629627,
+     "high": 43.88658680819866,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7649882352941176,
+    "range_player": 0.7744292237442922,
+    "range_player_safe": 0.5328914990649299
+   },
+   "family": "clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": 19.606656060606063,
+    "low": -2.323753916570663,
+    "high": 41.53706603778279,
+    "significant": false
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": 31.264767171717175,
+    "low": 5.703669842666571,
+    "high": 56.82586450076778,
+    "significant": true
+   },
+   "hands": 20000
+  },
+  "clone_12": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 35.617538888888895,
+     "low": 19.956344021143664,
+     "high": 51.278733756634125,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": 37.66349191919191,
+     "low": 9.565784003129131,
+     "high": 65.7611998352547,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 64.42658232323231,
+     "low": 37.66384730969298,
+     "high": 91.18931733677164,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 64.40730909090908,
+     "low": 47.3936303706827,
+     "high": 81.42098781113546,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": 2.045953030303028,
+     "low": -29.01528684063905,
+     "high": 33.10719290124511,
+     "significant": false
+    },
+    "range_player": {
+     "bb_per_100": 28.809043434343433,
+     "low": -0.46604824453515903,
+     "high": 58.084135113222025,
+     "significant": false
+    },
+    "range_player_safe": {
+     "bb_per_100": 28.7897702020202,
+     "low": 10.377225256922255,
+     "high": 47.20231514711814,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7639223722275795,
+    "range_player": 0.7877302117488432,
+    "range_player_safe": 0.5105998254146402
+   },
+   "family": "clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": 26.7630904040404,
+    "low": 3.5378591442852674,
+    "high": 49.98832166379553,
+    "significant": true
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": -0.019273232323231786,
+    "low": -26.807307479772714,
+    "high": 26.76876101512625,
+    "significant": false
+   },
+   "hands": 20000
+  },
+  "range_clone_01": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 56.55207979797979,
+     "low": 39.03164505831097,
+     "high": 74.07251453764862,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": 102.26433484848485,
+     "low": 72.42122810034972,
+     "high": 132.10744159662,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 110.77098686868688,
+     "low": 81.45362595585394,
+     "high": 140.08834778151981,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 100.3193702020202,
+     "low": 80.08253564084305,
+     "high": 120.55620476319734,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": 45.71225505050505,
+     "low": 13.084555340772212,
+     "high": 78.33995476023789,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 54.21890707070706,
+     "low": 22.570719080639595,
+     "high": 85.86709506077453,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 43.76729040404041,
+     "low": 23.41906736864057,
+     "high": 64.11551343944025,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7561244384165465,
+    "range_player": 0.754439938470144,
+    "range_player_safe": 0.5172219085262564
+   },
+   "family": "range_clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": 8.50665202020202,
+    "low": -11.638165798761213,
+    "high": 28.65146983916525,
+    "significant": false
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": -10.451616666666666,
+    "low": -40.23118870464532,
+    "high": 19.327955371311983,
+    "significant": false
+   },
+   "hands": 20000
+  },
+  "range_clone_02": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 52.33965858585859,
+     "low": 38.75285405349611,
+     "high": 65.92646311822106,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": 170.12879797979798,
+     "low": 146.25867287710807,
+     "high": 193.9989230824879,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 184.0849292929293,
+     "low": 159.60930014705664,
+     "high": 208.56055843880196,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 102.85889848484848,
+     "low": 87.24477942088186,
+     "high": 118.47301754881511,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": 117.78913939393941,
+     "low": 91.22260179428179,
+     "high": 144.35567699359703,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 131.74527070707072,
+     "low": 104.84984425940948,
+     "high": 158.64069715473195,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 50.519239898989895,
+     "low": 34.02158532059925,
+     "high": 67.01689447738053,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7810510254980781,
+    "range_player": 0.8211355333293406,
+    "range_player_safe": 0.5293205273519059
+   },
+   "family": "range_clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": 13.956131313131314,
+    "low": -4.7802135341682845,
+    "high": 32.692476160430914,
+    "significant": false
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": -81.22603080808081,
+    "low": -106.12811898313628,
+    "high": -56.32394263302534,
+    "significant": true
+   },
+   "hands": 20000
+  },
+  "range_clone_03": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 53.48754545454546,
+     "low": 38.551447074644486,
+     "high": 68.42364383444644,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": 130.84799191919194,
+     "low": 106.76680380498354,
+     "high": 154.92918003340034,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 144.7720984848485,
+     "low": 120.36341524565128,
+     "high": 169.18078172404572,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 111.39248636363638,
+     "low": 93.85526403161123,
+     "high": 128.92970869566153,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": 77.36044646464647,
+     "low": 50.42917019816393,
+     "high": 104.29172273112901,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 91.28455303030303,
+     "low": 64.19453837082708,
+     "high": 118.37456768977898,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 57.90494090909092,
+     "low": 39.528811233065724,
+     "high": 76.28107058511611,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7625047173919355,
+    "range_player": 0.8018052907530981,
+    "range_player_safe": 0.5086133860491386
+   },
+   "family": "range_clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": 13.924106565656569,
+    "low": -4.782460981304737,
+    "high": 32.630674112617875,
+    "significant": false
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": -33.37961212121212,
+    "low": -58.43072350510695,
+    "high": -8.328500737317292,
+    "significant": true
+   },
+   "hands": 20000
+  },
+  "range_clone_04": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 53.60546464646465,
+     "low": 41.73268743753731,
+     "high": 65.47824185539199,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": 152.87797676767678,
+     "low": 132.52035003794433,
+     "high": 173.23560349740924,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 141.98993383838382,
+     "low": 121.96486784877632,
+     "high": 162.01499982799132,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 101.69907171717172,
+     "low": 88.23002550338359,
+     "high": 115.16811793095985,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": 99.27251212121212,
+     "low": 76.90620902892225,
+     "high": 121.63881521350199,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 88.3844691919192,
+     "low": 66.48654874049294,
+     "high": 110.28238964334545,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 48.09360707070707,
+     "low": 33.970931950732144,
+     "high": 62.216282190682,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7951487252124646,
+    "range_player": 0.8487174755489942,
+    "range_player_safe": 0.5632266142013951
+   },
+   "family": "range_clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": -10.88804292929293,
+    "low": -27.983507947553253,
+    "high": 6.207422088967395,
+    "significant": false
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": -40.29086212121212,
+    "low": -60.49867064711471,
+    "high": -20.083053595309536,
+    "significant": true
+   },
+   "hands": 20000
+  },
+  "range_clone_05": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 61.72311666666666,
+     "low": 47.653470074665876,
+     "high": 75.79276325866745,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": 129.01585909090912,
+     "low": 106.2576000181121,
+     "high": 151.77411816370613,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 124.24171767676768,
+     "low": 100.84992483545048,
+     "high": 147.63351051808488,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 94.74758585858586,
+     "low": 78.83096143169732,
+     "high": 110.66421028547441,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": 67.29274242424243,
+     "low": 41.984911439292596,
+     "high": 92.60057340919226,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 62.51860101010101,
+     "low": 36.95695154326364,
+     "high": 88.08025047693837,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 33.024469191919195,
+     "low": 16.6713447146876,
+     "high": 49.37759366915079,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7753761188345077,
+    "range_player": 0.812304992199688,
+    "range_player_safe": 0.540345319182639
+   },
+   "family": "range_clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": -4.774141414141416,
+    "low": -21.967505033333214,
+    "high": 12.419222205050385,
+    "significant": false
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": -29.494131818181817,
+    "low": -53.250361051846994,
+    "high": -5.73790258451664,
+    "significant": true
+   },
+   "hands": 20000
+  },
+  "range_clone_06": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 77.4689095959596,
+     "low": 61.63226754813726,
+     "high": 93.30555164378194,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": 155.68239797979797,
+     "low": 127.20953643018666,
+     "high": 184.15525952940928,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 162.15122424242423,
+     "low": 137.45095082149558,
+     "high": 186.8514976633529,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 109.16058484848486,
+     "low": 90.69408031656654,
+     "high": 127.62708938040318,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": 78.21348838383838,
+     "low": 48.133976068754436,
+     "high": 108.29300069892233,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 84.68231464646465,
+     "low": 57.20991888466087,
+     "high": 112.15471040826841,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 31.69167525252525,
+     "low": 12.003906123249227,
+     "high": 51.37944438180128,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.6749336654573023,
+    "range_player": 0.5857244664491205,
+    "range_player_safe": 0.41668048966592575
+   },
+   "family": "range_clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": 6.46882626262626,
+    "low": -21.214920836133352,
+    "high": 34.15257336138587,
+    "significant": false
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": -52.99063939393939,
+    "low": -78.94433850306632,
+    "high": -27.036940284812456,
+    "significant": true
+   },
+   "hands": 20000
+  },
+  "range_clone_07": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 70.17086212121212,
+     "low": 53.33294272321176,
+     "high": 87.00878151921249,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": 124.91306616161617,
+     "low": 94.85933999538321,
+     "high": 154.96679232784913,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 122.0584,
+     "low": 94.536328193045,
+     "high": 149.58047180695502,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 100.72055353535353,
+     "low": 81.10817184506212,
+     "high": 120.33293522564495,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": 54.74220404040403,
+     "low": 22.627433983918223,
+     "high": 86.85697409688984,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 51.88753787878788,
+     "low": 22.60594390810473,
+     "high": 81.16913184947103,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 30.549691414141417,
+     "low": 11.19476275449875,
+     "high": 49.90462007378409,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7469929604789092,
+    "range_player": 0.7087105038428694,
+    "range_player_safe": 0.5145382577899468
+   },
+   "family": "range_clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": -2.854666161616158,
+    "low": -25.02001787716412,
+    "high": 19.3106855539318,
+    "significant": false
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": -21.337846464646468,
+    "low": -48.76220145655418,
+    "high": 6.086508527261245,
+    "significant": false
+   },
+   "hands": 20000
+  },
+  "range_clone_08": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 60.44105858585859,
+     "low": 45.70297540058162,
+     "high": 75.17914177113556,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": 134.98519242424243,
+     "low": 108.04396679739246,
+     "high": 161.9264180510924,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 146.2935373737374,
+     "low": 119.15757587707523,
+     "high": 173.42949887039956,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 105.2574691919192,
+     "low": 87.72810055299699,
+     "high": 122.7868378308414,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": 74.54413383838383,
+     "low": 45.55776743873869,
+     "high": 103.53050023802896,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 85.85247878787878,
+     "low": 57.05620129812871,
+     "high": 114.64875627762885,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 44.81641060606061,
+     "low": 27.029530912934742,
+     "high": 62.60329029918647,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7678499394917305,
+    "range_player": 0.7902488425925925,
+    "range_player_safe": 0.5245729697332934
+   },
+   "family": "range_clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": 11.30834494949495,
+    "low": -6.8422879077320164,
+    "high": 29.45897780672192,
+    "significant": false
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": -41.03606818181818,
+    "low": -67.99627590756182,
+    "high": -14.075860456074533,
+    "significant": true
+   },
+   "hands": 20000
+  },
+  "range_clone_09": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 54.908384343434335,
+     "low": 40.78590833695124,
+     "high": 69.03086034991743,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": 101.13205353535353,
+     "low": 76.48340358559825,
+     "high": 125.78070348510882,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 100.59064242424242,
+     "low": 76.4422918554636,
+     "high": 124.73899299302124,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 98.06550050505051,
+     "low": 81.41175035251501,
+     "high": 114.719250657586,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": 46.2236691919192,
+     "low": 19.469265434901068,
+     "high": 72.97807294893732,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 45.682258080808076,
+     "low": 19.64783426634963,
+     "high": 71.71668189526652,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 43.157116161616166,
+     "low": 26.89453357901971,
+     "high": 59.419698744212624,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7817564644414123,
+    "range_player": 0.7925040192926045,
+    "range_player_safe": 0.5459713381216598
+   },
+   "family": "range_clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": -0.5414111111111124,
+    "low": -18.007110810928292,
+    "high": 16.924288588706066,
+    "significant": false
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": -2.5251419191919195,
+    "low": -26.155011515292514,
+    "high": 21.104727676908674,
+    "significant": false
+   },
+   "hands": 20000
+  },
+  "range_clone_10": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 55.86241717171717,
+     "low": 41.580939159238184,
+     "high": 70.14389518419615,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": 141.46151464646462,
+     "low": 116.30400387358614,
+     "high": 166.6190254193431,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 151.97395151515153,
+     "low": 126.23516975758254,
+     "high": 177.7127332727205,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 98.3529909090909,
+     "low": 81.42436326627617,
+     "high": 115.28161855190564,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": 85.5990974747475,
+     "low": 58.13480583208971,
+     "high": 113.06338911740528,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 96.11153434343434,
+     "low": 68.35603888442203,
+     "high": 123.86702980244665,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 42.49057373737374,
+     "low": 25.088485641784242,
+     "high": 59.89266183296323,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7734179376280447,
+    "range_player": 0.8152271607085907,
+    "range_player_safe": 0.5204901566894335
+   },
+   "family": "range_clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": 10.51243686868687,
+    "low": -8.08393567744184,
+    "high": 29.10880941481558,
+    "significant": false
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": -53.620960606060606,
+    "low": -79.43611948135683,
+    "high": -27.805801730764387,
+    "significant": true
+   },
+   "hands": 20000
+  },
+  "range_clone_11": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 65.17215757575757,
+     "low": 51.08256239819971,
+     "high": 79.26175275331542,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": 122.93379292929293,
+     "low": 97.99450816061959,
+     "high": 147.8730776979663,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 118.5443,
+     "low": 93.69105683758018,
+     "high": 143.39754316241982,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 106.7876111111111,
+     "low": 89.43768098877197,
+     "high": 124.13754123345024,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": 57.76163535353535,
+     "low": 30.959481258438075,
+     "high": 84.56378944863262,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 53.37214242424243,
+     "low": 26.775531393214077,
+     "high": 79.96875345527079,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 41.61545353535353,
+     "low": 24.508350041754543,
+     "high": 58.72255702895252,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7746057985757884,
+    "range_player": 0.7902233106692875,
+    "range_player_safe": 0.5402593982487326
+   },
+   "family": "range_clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": -4.38949292929293,
+    "low": -22.355135405062665,
+    "high": 13.576149546476802,
+    "significant": false
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": -11.756688888888894,
+    "low": -36.43138943678503,
+    "high": 12.918011659007243,
+    "significant": false
+   },
+   "hands": 20000
+  },
+  "range_clone_12": {
+   "winrates": {
+    "gto": {
+     "bb_per_100": 49.991045959595965,
+     "low": 35.32205754320379,
+     "high": 64.66003437598815,
+     "significant": true
+    },
+    "range_population": {
+     "bb_per_100": 129.2755611111111,
+     "low": 103.8228114539812,
+     "high": 154.72831076824102,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 141.4469686868687,
+     "low": 116.33667875129296,
+     "high": 166.55725862244444,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 96.95562272727271,
+     "low": 79.81186542891396,
+     "high": 114.09938002563146,
+     "significant": true
+    }
+   },
+   "versus_gto": {
+    "range_population": {
+     "bb_per_100": 79.28451515151517,
+     "low": 51.021475355104535,
+     "high": 107.54755494792579,
+     "significant": true
+    },
+    "range_player": {
+     "bb_per_100": 91.45592272727274,
+     "low": 64.01113743292241,
+     "high": 118.90070802162306,
+     "significant": true
+    },
+    "range_player_safe": {
+     "bb_per_100": 46.96457676767677,
+     "low": 29.411695149568494,
+     "high": 64.51745838578503,
+     "significant": true
+    }
+   },
+   "deviation_rate": {
+    "range_population": 0.7752574791564493,
+    "range_player": 0.8192790117215886,
+    "range_player_safe": 0.5284007151146379
+   },
+   "family": "range_clones",
+   "range_player_minus_range_population": {
+    "bb_per_100": 12.171407575757573,
+    "low": -8.46818873924359,
+    "high": 32.81100389075874,
+    "significant": false
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": -44.49134595959596,
+    "low": -70.36755629538507,
+    "high": -18.615135623806847,
+    "significant": true
+   },
+   "hands": 20000
+  }
+ },
+ "pooled": {
+  "cartoons": {
+   "range_population": {
+    "bb_per_100": -179.4675748737374,
+    "low": -195.00345998695292,
+    "high": -163.93168976052186,
+    "significant": true
+   },
+   "range_player": {
+    "bb_per_100": -125.45978585858587,
+    "low": -138.06688150213242,
+    "high": -112.85269021503932,
+    "significant": true
+   },
+   "range_player_safe": {
+    "bb_per_100": -36.59384595959596,
+    "low": -45.9275966122609,
+    "high": -27.26009530693102,
+    "significant": true
+   },
+   "range_player_minus_range_population": {
+    "bb_per_100": 54.007789015151516,
+    "low": 40.73681954818089,
+    "high": 67.27875848212214,
+    "significant": true
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": 88.8659398989899,
+    "low": 77.34175940699733,
+    "high": 100.39012039098246,
+    "significant": true
+   }
+  },
+  "clones": {
+   "range_population": {
+    "bb_per_100": -18.22438771043771,
+    "low": -26.9854393209154,
+    "high": -9.46333609996002,
+    "significant": true
+   },
+   "range_player": {
+    "bb_per_100": 28.714552356902356,
+    "low": 20.785482151941306,
+    "high": 36.64362256186341,
+    "significant": true
+   },
+   "range_player_safe": {
+    "bb_per_100": 27.11648451178451,
+    "low": 22.000199132979034,
+    "high": 32.232769890589985,
+    "significant": true
+   },
+   "range_player_minus_range_population": {
+    "bb_per_100": 46.93894006734007,
+    "low": 40.0414787603298,
+    "high": 53.83640137435034,
+    "significant": true
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": -1.598067845117842,
+    "low": -8.863223744298296,
+    "high": 5.667088054062612,
+    "significant": false
+   }
+  },
+  "range_clones": {
+   "range_population": {
+    "bb_per_100": 73.64965324074073,
+    "low": 65.569747293226,
+    "high": 81.72955918825546,
+    "significant": true
+   },
+   "range_player": {
+    "bb_per_100": 78.09966582491583,
+    "low": 70.21872750074924,
+    "high": 85.98060414908242,
+    "significant": true
+   },
+   "range_player_safe": {
+    "bb_per_100": 42.88292041245792,
+    "low": 37.788421253402966,
+    "high": 47.977419571512876,
+    "significant": true
+   },
+   "range_player_minus_range_population": {
+    "bb_per_100": 4.450012584175085,
+    "low": -1.2516708710921405,
+    "high": 10.15169603944231,
+    "significant": false
+   },
+   "range_player_safe_minus_range_player": {
+    "bb_per_100": -35.21674541245791,
+    "low": -42.559692891865936,
+    "high": -27.873797933049882,
+    "significant": true
+   }
+  }
+ },
+ "curves": {
+  "cartoons": {
+   "range_population": [
+    {
+     "bb_per_100": -271.14722979797983,
+     "low": -323.30933481019207,
+     "high": -218.9851247857676,
+     "significant": true,
+     "hands_from": 0,
+     "hands_to": 500
+    },
+    {
+     "bb_per_100": -133.4475946969697,
+     "low": -182.2095911122987,
+     "high": -84.68559828164068,
+     "significant": true,
+     "hands_from": 500,
+     "hands_to": 1000
+    },
+    {
+     "bb_per_100": -131.2159936868687,
+     "low": -177.62568015313954,
+     "high": -84.80630722059786,
+     "significant": true,
+     "hands_from": 1000,
+     "hands_to": 1500
+    },
+    {
+     "bb_per_100": -185.13805303030304,
+     "low": -233.75207080950557,
+     "high": -136.5240352511005,
+     "significant": true,
+     "hands_from": 1500,
+     "hands_to": 2000
+    },
+    {
+     "bb_per_100": -216.78816666666668,
+     "low": -268.2684685966957,
+     "high": -165.30786473663767,
+     "significant": true,
+     "hands_from": 2000,
+     "hands_to": 2500
+    },
+    {
+     "bb_per_100": -180.39444949494947,
+     "low": -228.97769844380275,
+     "high": -131.8112005460962,
+     "significant": true,
+     "hands_from": 2500,
+     "hands_to": 3000
+    },
+    {
+     "bb_per_100": -224.44195707070708,
+     "low": -277.3259498038221,
+     "high": -171.55796433759207,
+     "significant": true,
+     "hands_from": 3000,
+     "hands_to": 3500
+    },
+    {
+     "bb_per_100": -82.25565656565658,
+     "low": -129.50457694339985,
+     "high": -35.00673618791331,
+     "significant": true,
+     "hands_from": 3500,
+     "hands_to": 4000
+    },
+    {
+     "bb_per_100": -166.3932436868687,
+     "low": -213.0616177332619,
+     "high": -119.72486964047548,
+     "significant": true,
+     "hands_from": 4000,
+     "hands_to": 4500
+    },
+    {
+     "bb_per_100": -203.45340404040405,
+     "low": -251.2329426190144,
+     "high": -155.6738654617937,
+     "significant": true,
+     "hands_from": 4500,
+     "hands_to": 5000
+    }
+   ],
+   "range_player": [
+    {
+     "bb_per_100": -207.30961111111108,
+     "low": -250.59198775695216,
+     "high": -164.02723446527,
+     "significant": true,
+     "hands_from": 0,
+     "hands_to": 500
+    },
+    {
+     "bb_per_100": -122.06676641414143,
+     "low": -162.43866738873322,
+     "high": -81.69486543954963,
+     "significant": true,
+     "hands_from": 500,
+     "hands_to": 1000
+    },
+    {
+     "bb_per_100": -124.29989646464648,
+     "low": -162.2072717614181,
+     "high": -86.39252116787485,
+     "significant": true,
+     "hands_from": 1000,
+     "hands_to": 1500
+    },
+    {
+     "bb_per_100": -114.37300505050504,
+     "low": -155.98156009502156,
+     "high": -72.76445000598852,
+     "significant": true,
+     "hands_from": 1500,
+     "hands_to": 2000
+    },
+    {
+     "bb_per_100": -157.34104545454548,
+     "low": -198.89485681149074,
+     "high": -115.78723409760022,
+     "significant": true,
+     "hands_from": 2000,
+     "hands_to": 2500
+    },
+    {
+     "bb_per_100": -98.70181818181818,
+     "low": -138.0407955761746,
+     "high": -59.36284078746178,
+     "significant": true,
+     "hands_from": 2500,
+     "hands_to": 3000
+    },
+    {
+     "bb_per_100": -121.71642550505052,
+     "low": -161.70969821212498,
+     "high": -81.72315279797607,
+     "significant": true,
+     "hands_from": 3000,
+     "hands_to": 3500
+    },
+    {
+     "bb_per_100": -71.0238888888889,
+     "low": -109.14160085982655,
+     "high": -32.90617691795126,
+     "significant": true,
+     "hands_from": 3500,
+     "hands_to": 4000
+    },
+    {
+     "bb_per_100": -104.32462752525254,
+     "low": -141.9636939547799,
+     "high": -66.68556109572519,
+     "significant": true,
+     "hands_from": 4000,
+     "hands_to": 4500
+    },
+    {
+     "bb_per_100": -133.440773989899,
+     "low": -171.7942786991146,
+     "high": -95.08726928068336,
+     "significant": true,
+     "hands_from": 4500,
+     "hands_to": 5000
+    }
+   ],
+   "range_player_safe": [
+    {
+     "bb_per_100": -48.676491161616156,
+     "low": -78.42608640562112,
+     "high": -18.92689591761119,
+     "significant": true,
+     "hands_from": 0,
+     "hands_to": 500
+    },
+    {
+     "bb_per_100": -45.8721994949495,
+     "low": -73.79849782237582,
+     "high": -17.94590116752317,
+     "significant": true,
+     "hands_from": 500,
+     "hands_to": 1000
+    },
+    {
+     "bb_per_100": -16.445643939393936,
+     "low": -45.48765969301694,
+     "high": 12.596371814229066,
+     "significant": false,
+     "hands_from": 1000,
+     "hands_to": 1500
+    },
+    {
+     "bb_per_100": -24.64278787878788,
+     "low": -54.07370528241368,
+     "high": 4.78812952483792,
+     "significant": false,
+     "hands_from": 1500,
+     "hands_to": 2000
+    },
+    {
+     "bb_per_100": -57.34794444444444,
+     "low": -88.39020262315947,
+     "high": -26.305686265729413,
+     "significant": true,
+     "hands_from": 2000,
+     "hands_to": 2500
+    },
+    {
+     "bb_per_100": -47.63749368686869,
+     "low": -77.8859166182214,
+     "high": -17.389070755515977,
+     "significant": true,
+     "hands_from": 2500,
+     "hands_to": 3000
+    },
+    {
+     "bb_per_100": -57.54450252525253,
+     "low": -86.42057571285942,
+     "high": -28.66842933764565,
+     "significant": true,
+     "hands_from": 3000,
+     "hands_to": 3500
+    },
+    {
+     "bb_per_100": -17.849367424242423,
+     "low": -47.77112722789651,
+     "high": 12.07239237941166,
+     "significant": false,
+     "hands_from": 3500,
+     "hands_to": 4000
+    },
+    {
+     "bb_per_100": -11.614227272727272,
+     "low": -41.8843321367391,
+     "high": 18.65587759128455,
+     "significant": false,
+     "hands_from": 4000,
+     "hands_to": 4500
+    },
+    {
+     "bb_per_100": -38.307801767676764,
+     "low": -66.81511182619742,
+     "high": -9.800491709156102,
+     "significant": true,
+     "hands_from": 4500,
+     "hands_to": 5000
+    }
+   ]
+  },
+  "clones": {
+   "range_population": [
+    {
+     "bb_per_100": -32.189790824915825,
+     "low": -59.677922507846695,
+     "high": -4.701659141984955,
+     "significant": true,
+     "hands_from": 0,
+     "hands_to": 500
+    },
+    {
+     "bb_per_100": -79.03300547138046,
+     "low": -106.43045100180521,
+     "high": -51.63555994095572,
+     "significant": true,
+     "hands_from": 500,
+     "hands_to": 1000
+    },
+    {
+     "bb_per_100": 19.227082491582486,
+     "low": -6.207843317389358,
+     "high": 44.662008300554334,
+     "significant": false,
+     "hands_from": 1000,
+     "hands_to": 1500
+    },
+    {
+     "bb_per_100": -12.2901510942761,
+     "low": -41.483075056859825,
+     "high": 16.902772868307622,
+     "significant": false,
+     "hands_from": 1500,
+     "hands_to": 2000
+    },
+    {
+     "bb_per_100": -29.521730639730638,
+     "low": -57.73106207379959,
+     "high": -1.3123992056616842,
+     "significant": true,
+     "hands_from": 2000,
+     "hands_to": 2500
+    },
+    {
+     "bb_per_100": -5.108267255892257,
+     "low": -33.030330839258774,
+     "high": 22.81379632747426,
+     "significant": false,
+     "hands_from": 2500,
+     "hands_to": 3000
+    },
+    {
+     "bb_per_100": -26.844236531986535,
+     "low": -55.051973671012526,
+     "high": 1.3635006070394553,
+     "significant": false,
+     "hands_from": 3000,
+     "hands_to": 3500
+    },
+    {
+     "bb_per_100": 62.39141498316498,
+     "low": 35.35843179219853,
+     "high": 89.42439817413143,
+     "significant": true,
+     "hands_from": 3500,
+     "hands_to": 4000
+    },
+    {
+     "bb_per_100": -6.543778619528619,
+     "low": -35.02814312744723,
+     "high": 21.940585888389993,
+     "significant": false,
+     "hands_from": 4000,
+     "hands_to": 4500
+    },
+    {
+     "bb_per_100": -72.33141414141414,
+     "low": -99.76651782939516,
+     "high": -44.89631045343314,
+     "significant": true,
+     "hands_from": 4500,
+     "hands_to": 5000
+    }
+   ],
+   "range_player": [
+    {
+     "bb_per_100": 3.6355164141414136,
+     "low": -22.69725142477175,
+     "high": 29.968284253054577,
+     "significant": false,
+     "hands_from": 0,
+     "hands_to": 500
+    },
+    {
+     "bb_per_100": -23.33005765993266,
+     "low": -48.79290741758787,
+     "high": 2.132792097722554,
+     "significant": false,
+     "hands_from": 500,
+     "hands_to": 1000
+    },
+    {
+     "bb_per_100": 65.45871464646464,
+     "low": 41.28913765070475,
+     "high": 89.62829164222453,
+     "significant": true,
+     "hands_from": 1000,
+     "hands_to": 1500
+    },
+    {
+     "bb_per_100": 41.91129250841751,
+     "low": 15.946476167647926,
+     "high": 67.87610884918709,
+     "significant": true,
+     "hands_from": 1500,
+     "hands_to": 2000
+    },
+    {
+     "bb_per_100": 30.415722222222218,
+     "low": 4.298818281555967,
+     "high": 56.53262616288847,
+     "significant": true,
+     "hands_from": 2000,
+     "hands_to": 2500
+    },
+    {
+     "bb_per_100": 52.350557659932655,
+     "low": 27.480387890439058,
+     "high": 77.22072742942625,
+     "significant": true,
+     "hands_from": 2500,
+     "hands_to": 3000
+    },
+    {
+     "bb_per_100": 27.788589225589224,
+     "low": 3.3423192993426944,
+     "high": 52.23485915183575,
+     "significant": true,
+     "hands_from": 3000,
+     "hands_to": 3500
+    },
+    {
+     "bb_per_100": 76.11516624579124,
+     "low": 51.344466036035286,
+     "high": 100.8858664555472,
+     "significant": true,
+     "hands_from": 3500,
+     "hands_to": 4000
+    },
+    {
+     "bb_per_100": 22.432326178451177,
+     "low": -2.176394382547766,
+     "high": 47.041046739450124,
+     "significant": false,
+     "hands_from": 4000,
+     "hands_to": 4500
+    },
+    {
+     "bb_per_100": -9.632303872053866,
+     "low": -33.444511284263044,
+     "high": 14.17990354015531,
+     "significant": false,
+     "hands_from": 4500,
+     "hands_to": 5000
+    }
+   ],
+   "range_player_safe": [
+    {
+     "bb_per_100": 43.104142255892256,
+     "low": 26.609199813107676,
+     "high": 59.59908469867683,
+     "significant": true,
+     "hands_from": 0,
+     "hands_to": 500
+    },
+    {
+     "bb_per_100": 17.835002525252527,
+     "low": 1.445509532577848,
+     "high": 34.22449551792721,
+     "significant": true,
+     "hands_from": 500,
+     "hands_to": 1000
+    },
+    {
+     "bb_per_100": 46.73917592592592,
+     "low": 31.89591583751454,
+     "high": 61.582436014337304,
+     "significant": true,
+     "hands_from": 1000,
+     "hands_to": 1500
+    },
+    {
+     "bb_per_100": 24.502886363636364,
+     "low": 6.684044716471476,
+     "high": 42.32172801080125,
+     "significant": true,
+     "hands_from": 1500,
+     "hands_to": 2000
+    },
+    {
+     "bb_per_100": 17.67008627946128,
+     "low": 1.6181252576463159,
+     "high": 33.72204730127625,
+     "significant": true,
+     "hands_from": 2000,
+     "hands_to": 2500
+    },
+    {
+     "bb_per_100": 4.985129629629628,
+     "low": -11.379482664998132,
+     "high": 21.34974192425739,
+     "significant": false,
+     "hands_from": 2500,
+     "hands_to": 3000
+    },
+    {
+     "bb_per_100": 35.366010101010104,
+     "low": 19.066150133412055,
+     "high": 51.66587006860816,
+     "significant": true,
+     "hands_from": 3000,
+     "hands_to": 3500
+    },
+    {
+     "bb_per_100": 44.02655303030304,
+     "low": 27.39435543735623,
+     "high": 60.65875062324986,
+     "significant": true,
+     "hands_from": 3500,
+     "hands_to": 4000
+    },
+    {
+     "bb_per_100": 19.226005892255895,
+     "low": 3.2790073015038015,
+     "high": 35.173004483007986,
+     "significant": true,
+     "hands_from": 4000,
+     "hands_to": 4500
+    },
+    {
+     "bb_per_100": 17.709853114478115,
+     "low": 2.9914358903218066,
+     "high": 32.42827033863442,
+     "significant": true,
+     "hands_from": 4500,
+     "hands_to": 5000
+    }
+   ]
+  },
+  "range_clones": {
+   "range_population": [
+    {
+     "bb_per_100": 70.57698484848484,
+     "low": 45.09962108962298,
+     "high": 96.0543486073467,
+     "significant": true,
+     "hands_from": 0,
+     "hands_to": 500
+    },
+    {
+     "bb_per_100": 82.1597457912458,
+     "low": 57.73898232094898,
+     "high": 106.58050926154262,
+     "significant": true,
+     "hands_from": 500,
+     "hands_to": 1000
+    },
+    {
+     "bb_per_100": 93.42776641414142,
+     "low": 68.34579376865679,
+     "high": 118.50973905962604,
+     "significant": true,
+     "hands_from": 1000,
+     "hands_to": 1500
+    },
+    {
+     "bb_per_100": 111.51524831649832,
+     "low": 85.17477012794936,
+     "high": 137.85572650504727,
+     "significant": true,
+     "hands_from": 1500,
+     "hands_to": 2000
+    },
+    {
+     "bb_per_100": 27.672184764309762,
+     "low": -0.16639740640925282,
+     "high": 55.51076693502878,
+     "significant": false,
+     "hands_from": 2000,
+     "hands_to": 2500
+    },
+    {
+     "bb_per_100": 103.29679250841751,
+     "low": 78.73885239899568,
+     "high": 127.85473261783935,
+     "significant": true,
+     "hands_from": 2500,
+     "hands_to": 3000
+    },
+    {
+     "bb_per_100": 66.51823737373736,
+     "low": 41.49887327767685,
+     "high": 91.53760146979788,
+     "significant": true,
+     "hands_from": 3000,
+     "hands_to": 3500
+    },
+    {
+     "bb_per_100": 58.35529503367003,
+     "low": 31.793320687322705,
+     "high": 84.91726938001736,
+     "significant": true,
+     "hands_from": 3500,
+     "hands_to": 4000
+    },
+    {
+     "bb_per_100": 78.49619065656566,
+     "low": 53.4132666877439,
+     "high": 103.57911462538742,
+     "significant": true,
+     "hands_from": 4000,
+     "hands_to": 4500
+    },
+    {
+     "bb_per_100": 44.478086700336696,
+     "low": 19.580240600979185,
+     "high": 69.37593279969421,
+     "significant": true,
+     "hands_from": 4500,
+     "hands_to": 5000
+    }
+   ],
+   "range_player": [
+    {
+     "bb_per_100": 82.1283005050505,
+     "low": 56.78404643384016,
+     "high": 107.47255457626085,
+     "significant": true,
+     "hands_from": 0,
+     "hands_to": 500
+    },
+    {
+     "bb_per_100": 68.67270538720538,
+     "low": 44.24132071340042,
+     "high": 93.10409006101034,
+     "significant": true,
+     "hands_from": 500,
+     "hands_to": 1000
+    },
+    {
+     "bb_per_100": 97.03540361952864,
+     "low": 72.29829681693025,
+     "high": 121.77251042212703,
+     "significant": true,
+     "hands_from": 1000,
+     "hands_to": 1500
+    },
+    {
+     "bb_per_100": 99.94504377104377,
+     "low": 74.82611554943111,
+     "high": 125.06397199265643,
+     "significant": true,
+     "hands_from": 1500,
+     "hands_to": 2000
+    },
+    {
+     "bb_per_100": 51.75596590909091,
+     "low": 25.115451449099226,
+     "high": 78.3964803690826,
+     "significant": true,
+     "hands_from": 2000,
+     "hands_to": 2500
+    },
+    {
+     "bb_per_100": 91.99152819865321,
+     "low": 67.81709724867414,
+     "high": 116.16595914863228,
+     "significant": true,
+     "hands_from": 2500,
+     "hands_to": 3000
+    },
+    {
+     "bb_per_100": 63.16995117845118,
+     "low": 38.9904204376823,
+     "high": 87.34948191922005,
+     "significant": true,
+     "hands_from": 3000,
+     "hands_to": 3500
+    },
+    {
+     "bb_per_100": 93.83304208754208,
+     "low": 68.3782405270488,
+     "high": 119.28784364803536,
+     "significant": true,
+     "hands_from": 3500,
+     "hands_to": 4000
+    },
+    {
+     "bb_per_100": 80.61888089225589,
+     "low": 56.022060023910015,
+     "high": 105.21570176060176,
+     "significant": true,
+     "hands_from": 4000,
+     "hands_to": 4500
+    },
+    {
+     "bb_per_100": 51.8458367003367,
+     "low": 27.420499660403507,
+     "high": 76.27117374026989,
+     "significant": true,
+     "hands_from": 4500,
+     "hands_to": 5000
+    }
+   ],
+   "range_player_safe": [
+    {
+     "bb_per_100": 15.401926767676768,
+     "low": -0.3337349320914118,
+     "high": 31.13758846744495,
+     "significant": false,
+     "hands_from": 0,
+     "hands_to": 500
+    },
+    {
+     "bb_per_100": 38.82262668350168,
+     "low": 22.023465720148593,
+     "high": 55.62178764685477,
+     "significant": true,
+     "hands_from": 500,
+     "hands_to": 1000
+    },
+    {
+     "bb_per_100": 34.37039898989899,
+     "low": 19.316935693363725,
+     "high": 49.42386228643425,
+     "significant": true,
+     "hands_from": 1000,
+     "hands_to": 1500
+    },
+    {
+     "bb_per_100": 68.17440193602692,
+     "low": 50.624168636984464,
+     "high": 85.72463523506939,
+     "significant": true,
+     "hands_from": 1500,
+     "hands_to": 2000
+    },
+    {
+     "bb_per_100": 33.83137920875421,
+     "low": 16.562236892689633,
+     "high": 51.10052152481878,
+     "significant": true,
+     "hands_from": 2000,
+     "hands_to": 2500
+    },
+    {
+     "bb_per_100": 37.51342087542087,
+     "low": 21.81952622808636,
+     "high": 53.20731552275538,
+     "significant": true,
+     "hands_from": 2500,
+     "hands_to": 3000
+    },
+    {
+     "bb_per_100": 46.22024663299663,
+     "low": 29.943909041974052,
+     "high": 62.4965842240192,
+     "significant": true,
+     "hands_from": 3000,
+     "hands_to": 3500
+    },
+    {
+     "bb_per_100": 88.46180092592591,
+     "low": 72.51872557297867,
+     "high": 104.40487627887316,
+     "significant": true,
+     "hands_from": 3500,
+     "hands_to": 4000
+    },
+    {
+     "bb_per_100": 30.135738636363634,
+     "low": 14.655801939797358,
+     "high": 45.61567533292991,
+     "significant": true,
+     "hands_from": 4000,
+     "hands_to": 4500
+    },
+    {
+     "bb_per_100": 35.89726346801346,
+     "low": 20.842402833244833,
+     "high": 50.95212410278209,
+     "significant": true,
+     "hands_from": 4500,
+     "hands_to": 5000
+    }
+   ]
+  }
+ },
+ "name": "hu100",
+ "batch": 23,
+ "seed": 0,
+ "matches": 4,
+ "deals_per_match": 2500,
+ "hands_per_opponent_per_hero": 20000,
+ "clone_fidelity": {
+  "clones": {
+   "cells": 480,
+   "mean_abs_diff": 0.0387190957037283,
+   "correlation": 0.9725562546211237
+  },
+  "range_clones": {
+   "cells": 480,
+   "mean_abs_diff": 0.03469959512535072,
+   "correlation": 0.9743676144030716
+  }
+ },
+ "seconds": 14479
+}

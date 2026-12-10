@@ -49,13 +49,13 @@ exp3:
 showdowns:
 	uv run pokermodel showdowns
 
-# range models for each half of the players (about 30 minutes each), then the check on the other half
+# range models for each half of the players (about 25 minutes each), then the check on the other half
 ranges: showdowns
 	uv run pokermodel ranges --side a
 	uv run pokermodel ranges --side b
-	uv run pokermodel ranges --check
+	uv run pokermodel ranges --check --hands 40000
 
-# Experiment 4: GTO vs GTO plus a range read (needs blueprint, exp3 and ranges)
+# Experiment 4: GTO vs GTO plus a range read (needs blueprint, exp3 and ranges; about 4 hours)
 exp4:
 	uv run pokermodel exp4
 

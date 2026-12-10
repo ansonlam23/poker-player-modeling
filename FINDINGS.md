@@ -236,5 +236,78 @@ The per-player read now deviates at 13% of decisions against clones (2.6% agains
 - **Reads pay when the opponent model is right.** Against cartoons, which are exactly the tilted blueprint the reads assume, the per-player read found the leak within about 500 hands and won 27 bb/100 more than GTO.
 - **When the model is wrong, leaving the blueprint is expensive, and staying inside it buys nothing here.** Real players' deviations from GTO aren't a uniform tilt of the blueprint: a clone that bets more doesn't add the blueprint's bluffs and value hands in proportion. So the read's picture of their range is off, and the look-ahead acts on that wrong picture.
 - **Plain GTO is the bar to beat, and it's high.** It beats these clones by about 40 bb/100 without looking at them.
-- **It doesn't show that reads can't beat GTO against real players.** It shows that this opponent model (one weight per situation and action class) plus a one-step look-ahead isn't enough. The obvious improvements are a range model learned from showdowns, a look-ahead that plays out later streets (re-solving the subgame against the modeled opponent), and robust counter-strategies in the spirit of Johanson et al. (2007), which limit how far the hero trusts the model.
+- **It doesn't show that reads can't beat GTO against real players.** It shows that this opponent model (one weight per situation and action class) plus a one-step look-ahead isn't enough. The obvious improvements are a range model learned from showdowns (tried in section 6), a look-ahead that plays out later streets (re-solving the subgame against the modeled opponent), and robust counter-strategies in the spirit of Johanson et al. (2007), which limit how far the hero trusts the model.
 - **Limits.** The clones are models of real players, not the people, and they don't adapt. The blueprint is exploitable (above). With 20,000 hands per matchup each clone's result is only good to about ±15 to ±30 bb/100; pooled over 12 clones it's about ±5 to ±7.
+
+## 6. Heads-up: reading ranges learned from showdowns
+
+**Against clones of real players it works; against bots that pick their hands like the blueprint it's badly wrong.** Experiment 3's read only tilted the blueprint's action frequencies, so it couldn't say *which* hands a player bets more with. Here a range model, learned from HandHQ heads-up hands and the cards people showed, says which hands people play which way. The hero puts the opponent on a range with it the way a player would: from what people in general do, what this player has shown down, and the actions in this hand. The per-player range read beat plain GTO by **+28.7 bb/100** (CI +20.8 to +36.6) against Experiment 3's 12 clones, which none of Experiment 3's reads could do. But it lost 145 bb/100 to GTO against the GTO bot itself, and 126 against the leaky cartoons, because those bots don't pick hands the way people do. Staying within the blueprint's support cuts those losses to 37 to 50 bb/100 and keeps nearly all of the gain against the clones (+27.1).
+
+### The range model
+
+- **Data.** Every heads-up hand in HandHQ outside iPoker, which never records shown cards: 1.97M hands, from dedicated heads-up tables and from bigger tables down to two players. Players are split in half by a hash of their ID. Half "a" trains the hero's model. Half "b" trains the model behind the range clones below, and Experiment 3's 12 clone players are always in "b". Each half samples 250,000 hands: about 285,000 player-hands and 625,000 decisions, 11% of the player-hands with the cards shown.
+- **Form.** One multinomial logistic regression per situation (the 8 contexts) over fold, check/call, and small, medium or large bets. Inputs: the public state, six features of the hand, and the hand features crossed with price, stack depth, the last bet's size, position and raise count. Postflop the hand features are the made hand's rank among every pair still possible on the board (and its square), flush draw, open-ender, gutshot and starting-hand strength. It scores all 1,326 pairs in one matrix product, which the bot needs at every decision.
+- **Fit.** 87% of hands never reach showdown, and a model fit on shown hands alone thinks people rarely fold. So it's fit with stochastic EM over every hand. The unseen cards are drawn twice per player-hand from what the current model says the player could hold, given all their actions and, if they mucked at showdown, given that they lost. Then the model is refit. That's four rounds after a start from random cards, about 24 minutes per half on one core.
+
+### Does it read real players' hands?
+
+Scored on 45,764 player-hands of "b" players, whom model "a" never saw:
+
+- **Where the shown hand fell in the predicted range.** If the ranges were calibrated, the shown hand would land in each tenth of the predicted range (weakest to strongest) 10% of the time. This uses the 3,221 river showdowns where both players showed, since a loser who mucks takes their hand out of the sample. The EM model lands 8 to 12% in every tenth, a little too wide at the bottom, and the difference from flat is real (chi-square 46.5 on 9 df). A model fit on shown hands only is further off (6 to 12%, chi-square 102.5).
+- **How much it narrows the range.** Going into the showdown, the model's range gave the hand the player then showed 1.65 times the chance of a uniform guess over the hands still possible (0.50 nats). The shown-only model: 1.35 times (0.30 nats).
+- **Predicting actions with the cards unknown,** carrying the range from action to action through the hand: log loss 1.0088, 0.45% lower than a model of the situation alone. Small, as it should be: from the table you learn about the cards only through earlier actions. The shown-only model's log loss is 3.9, since it all but rules out folding.
+
+![range calibration](results/figures/range_calibration.png)
+
+What it learned looks like poker. On the river when checked to, betting is polarized: the weakest tenth of hands bets 43% of the time, the middle about a fifth of the time, the top tenth 84%. Facing a river bet, folding falls from 88% with the weakest tenth to 19% with the strongest. Raises come mostly from the top two tenths (23% and 53%), with a few bluff-raises from the very weakest (7%).
+
+![actions by hand strength on the river](results/figures/range_by_strength.png)
+
+### Heroes and opponents
+
+- **Heroes**, all on Experiment 3's blueprint (batch 23):
+  - **GTO**.
+  - **GTO + population range read**: model "a" as is, for every opponent.
+  - **GTO + range read of this player**: starts from model "a" and learns, from every hand the opponent plays, an offset per situation and action class and how that offset changes with hand strength. It uses the opponent's cards when they're shown (in the simulation both players show at showdown). It refits every 10 hands, or every tenth of the hands seen so far if that's more.
+  - **The same, within the blueprint's support**: as in Experiment 3's follow-up, it may only shift between actions the blueprint plays at least 5% of the time with this hand.
+
+  The opponent's range is narrowed by the range model at each of their actions, and the look-ahead takes their reply to each bet from the model too. Otherwise the rule is Experiment 3's: leave the blueprint only where the read changes the answer by more than 3% of the pot, judged by a one-step look-ahead that assumes a check-down after one reply.
+- **Opponents:** Experiment 3's 5 cartoons and 12 clones, plus 12 **range clones**. A range clone is the same player with the same action frequencies as their clone, but picks hands with model "b": per decision, model "b"'s chances for every hand are rescaled until, averaged over the range someone watching would put the clone on, they match the GBM's. Experiment 3's clones pick hands differently: in strength order within their range, the strongest raising and the weakest folding, plus a share of bluffs. Both kinds match the real players' action frequencies (correlation 0.97 over 480 situation × action cells; mean absolute difference 0.04 for clones, 0.03 for range clones).
+- **Matches** as in Experiment 3: 4 matches of 2,500 duplicate deals per hero and opponent (20,000 hands), all-ins scored by equity, every range hero compared with GTO on the same deals. 464 matches, 4 hours on 7 cores. The design was fixed before the run.
+
+### Results
+
+| range read minus GTO, same deals (bb/100, 95% CI) | population range read | range read of this player | same, within the blueprint's support |
+|---|---|---|---|
+| vs a GTO opponent (safety check) | -183.2 [-214.4, -151.9] | -144.8 [-169.6, -119.9] | -49.9 [-68.6, -31.2] |
+| vs the 4 leaky cartoons, pooled | -179.5 [-195.0, -163.9] | -125.5 [-138.1, -112.9] | -36.6 [-45.9, -27.3] |
+| vs the 12 clones, pooled | -18.2 [-27.0, -9.5] | **+28.7 [+20.8, +36.6]** | **+27.1 [+22.0, +32.2]** |
+| vs the 12 range clones, pooled | +73.6 [+65.6, +81.7] | +78.1 [+70.2, +86.0] | +42.9 [+37.8, +48.0] |
+
+Every number in the table is significant.
+
+![range read minus GTO per opponent](results/figures/exp4_hu100.png)
+
+- **Clones.** The per-player read is ahead of GTO against 10 of the 12 clones, significantly for 6, and significantly behind for none. Within the support it's ahead against all 12, significantly for 11. On the same clones, the best Experiment 3 read managed +0.2 (CI -5.0 to +5.4). The population range read loses 18 here, and learning the player is worth +46.9 over it (CI +40.0 to +53.8).
+- **Cartoons and GTO.** Every range hero loses, the population read worst: 250 bb/100 behind GTO against the station. Learning the player helps (+54.0 over the population read, CI +40.7 to +67.3) but not nearly enough.
+- **Range clones.** The biggest gains. Learning the player adds little here (+4.5, CI -1.3 to +10.2), because the population model already has their shape. Staying within the support costs 35 bb/100 (CI 28 to 43).
+
+How fast does it show? Against the clones the per-player read is level over the first 1,000 hands of a match, then ahead in every 500-hand stretch but the last. Against the range clones it's ahead from the first 500 hands. Against the cartoons it's about 210 bb/100 behind over the first 500 hands and about 120 behind after that, without closing the gap.
+
+![range read minus GTO by hands into the match](results/figures/exp4_hu100_curve.png)
+
+### Why it loses to the cartoons and to GTO
+
+The range heroes leave the blueprint far more often than Experiment 3's reads did. Against the cartoons they deviate at about 42% of decisions within the support, 57% for the per-player read and 70% for the population read, where Experiment 3's reads deviated at 1 to 7%. A log of 300 fresh deals (seed 31, after the run) shows what the deviations are. The within-support hero against the GTO bot deviated at 45% of decisions, and 586 of its 664 deviations added aggression: 306 preflop raises facing a bet, 254 postflop bets when checked to. Against clone_04 it was the same pattern (427 of 453; 338 preflop raises facing a bet).
+
+So the range read makes the hero raise and bet more against everyone. Its look-ahead expects the replies the HandHQ population gives, from the hands the population would hold. Against the clones, whose action frequencies come from real players, that's roughly right and the extra aggression pays. Against the blueprint and its tilted versions it's wrong, and every extra raise costs. The per-player offsets can't fix it: one offset per situation and action class is coarse (preflop "facing a raise" covers facing an open and facing a 3-bet), and the blueprint's mixed strategy doesn't look like a shifted human range.
+
+Even within the support it loses 50 bb/100 to GTO, while Experiment 3's within-support reads cost nothing measurable. In theory every action the blueprint plays with a hand is worth the same against it. But the blueprint isn't an exact equilibrium (local best response beats it by about 100 bb/100). Shifting at over 40% of decisions toward its less-used options (in the logged deals, the median blueprint share of the chosen action was 0.32) adds up to a real cost. Experiment 3's within-support per-player read shifted at 1% of decisions against the GTO bot.
+
+### What this does and doesn't say
+
+- **A range read can beat GTO against opponents that pick hands the way people do.** Against clones that none of Experiment 3's reads could beat, the per-player range read wins 29 bb/100 more than GTO, and the within-support version 27, ahead against every clone.
+- **The clones are a friendly test.** They pick hands in strength order within their range, roughly the shape the range model learned. The range clones pick hands with a model of exactly the hero's form, fit on other players. Real players follow that shape only roughly; the calibration check above is the evidence, and it's decent, not perfect. So +29 against clones and +78 against range clones are best cases, and how much would survive against people is open.
+- **It isn't safe.** Against the GTO bot the per-player range read loses 145 bb/100 and even the within-support one loses 50. Experiment 3's reads passed that safety check. A strong prior about how people play makes the hero confidently wrong about anyone who doesn't play that way, and 5,000 hands of learning per match don't fix it. Before using it against an unknown opponent, it would need to notice that the model doesn't fit (the opponent's actions are much more likely under the blueprint than under the range model, say) and fall back to the blueprint.
+- **Learning the player pays when the population model is off** (+47 against clones, +54 against cartoons) and adds little when it's right (+4.5 against range clones).
+- **Same limits as Experiment 3.** Clones are models and don't adapt, the blueprint is exploitable, and the look-ahead is one step. Any one opponent's result is good to about ±14 to ±34 bb/100.
